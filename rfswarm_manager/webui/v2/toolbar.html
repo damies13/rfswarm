@@ -14,7 +14,9 @@
 				$( "#toolbar #tbar-start-test" ).button({ "icon": "ui-icon-rfs-start", "showLabel": false });
 				$( "#toolbar #tbar-stop-test" ).button({ "icon": "ui-icon-rfs-stop", "showLabel": false });
 				$( "#toolbar #tbar-csv-export" ).button({ "icon": "ui-icon-rfs-export", "showLabel": false });
-			
+
+				$('#toolbar-status-text').text('Running: 12 Agents');
+				
 				$( "#toolbar .toolbar" ).controlgroup();
 			});
 		</script>
@@ -33,6 +35,17 @@
 				<div id="toolbar-run" class="toolbar">
 					<button id="tbar-stop-test" data-i18n="[title]menu.run.stop;[aria-label]menu.run.stop">Stop</button>
 					<button id="tbar-csv-export" data-i18n="[title]menu.file.exportcsv;[aria-label]menu.file.exportcsv">CSV</button>
+				</div>
+
+				<!-- 1. Flexible Spacer: Styled like a button, stretches to fill remaining width, never depresses -->
+				<div id="toolbar-spacer" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">&nbsp;</div>
+
+				<!-- 2. Right-aligned Control Group with static info display -->
+				<div id="toolbar-info" class="controlgroup">
+					<span id="toolbar-status-text" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						Ready
+					</span>
+					<!-- Any right-side interactive buttons can follow here -->
 				</div>
 
 			</div>
