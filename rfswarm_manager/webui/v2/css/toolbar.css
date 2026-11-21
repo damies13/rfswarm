@@ -33,31 +33,29 @@
 	user-select: none;
 }
 
+/* Right-side info group container */
 #toolbar-info {
 	flex-shrink: 0;
 	display: flex;
 	align-items: stretch;
-	margin-left: -1px;
 	padding: 0;
 	border: 0;
 }
 
+/* Individual info spans styled identically to jQuery UI buttons without click depression */
 #toolbar-info > span {
 	display: flex;
 	align-items: center;
 	padding: 0 12px;
 	font-family: inherit;
-	font-size: 1em;       /* Matches .ui-widget / .ui-button text size */
+	font-size: 1em;
 	font-weight: normal;
-	border-top: 0;
-	border-bottom: 0;
-	border-right: 0;
 	cursor: default;
 	user-select: none;
 	white-space: nowrap;
 }
 
-/* Keeps a clean single-pixel divider when you add multiple spans inside #toolbar-info */
+/* Single-pixel divider when placing multiple spans inside #toolbar-info */
 #toolbar-info > span + span {
 	margin-left: -1px;
 }
