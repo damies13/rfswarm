@@ -1,0 +1,277 @@
+$(document).ready(function() {
+	var chartDom = document.getElementById('plan-chart');
+	if (!chartDom || !window.echarts) return;
+
+	// Prevent duplicate initialization if i18next emits 'loaded' multiple times
+	if (echarts.getInstanceByDom(chartDom)) return;
+
+	var planChart = echarts.init(chartDom);
+
+	// 1. Parse "HH:MM:SS" (or raw seconds) into total seconds
+	function parseDurationToSeconds(timeStr) {
+		if (!timeStr) return 0;
+		var parts = String(timeStr).trim().split(':').map(Number);
+		if (parts.some(isNaN)) return 0;
+
+		if (parts.length === 3) return (parts[0] * 3600) + (parts[1] * 60) + parts[2];
+		if (parts.length === 2) return (parts[0] * 60) + parts[1];
+		return parts[0] || 0;
+	}
+
+	// 2. Format seconds back to "HH:MM:SS" for axis ticks & hover tooltips
+	function formatSecondsToHMS(totalSec) {
+		totalSec = Math.max(0, Math.round(totalSec));
+		var h = Math.floor(totalSec / 3600);
+		var m = Math.floor((totalSec % 3600) / 60);
+		var s = totalSec % 60;
+		return [h, m, s].map(function(v) { return v < 10 ? '0' + v : String(v); }).join(':');
+	}
+
+	// 3. Read theme colors dynamically from active jQuery UI stylesheet
+	function getThemeColors() {
+		var $probeContent = $('<div class="ui-widget-content" style="display:none;"></div>').appendTo('body');
+		var $probeHeader  = $('<div class="ui-widget-header" style="display:none;"></div>').appendTo('body');
+
+		var bgColor     = $probeContent.css('background-color');
+		var textColor   = $probeContent.css('color');
+		var borderColor = $probeHeader.css('border-top-color') || $probeContent.css('border-top-color');
+
+		$probeContent.remove();
+		$probeHeader.remove();
+
+		return {
+			background: bgColor,
+			text: textColor,
+			gridLine: borderColor,
+			totalLine: textColor // Black in light themes, light/white in dark themes
+		};
+	}
+
+	// 4. Evaluate a single row's active robots at timestamp t
+	function getRowRobotsAtTime(r, t) {
+		if (t <= r.tStart || t >= r.tEnd) {
+			return 0;
+		} else if (t < r.tPeak) {
+			return r.robots * ((t - r.tStart) / (r.tPeak - r.tStart));
+		} else if (t <= r.tRampDown) {
+			return r.robots;
+		} else {
+			return r.robots * ((r.tEnd - t) / (r.tEnd - r.tRampDown));
+		}
+	}
+
+	// 5. Build individual colored series for each enabled row + the Total series
+	function buildAllSeries(themeColors) {
+		var rows = [];
+		var timePoints = new Set([0]);
+
+		$('#plan-rows-container .plan-row').each(function(idx) {
+			var $row = $(this);
+			if ($row.attr('data-enabled') === 'false') return;
+
+			var robots = parseInt($row.find('.plan-robots').val(), 10) || 0;
+			var delay  = parseDurationToSeconds($row.find('.plan-delay').val());
+			var rampUp = parseDurationToSeconds($row.find('.plan-rampup').val());
+			var run    = parseDurationToSeconds($row.find('.plan-run').val());
+
+			if (robots <= 0) return;
+
+			// Read the row's label and background color directly from .plan-index
+			var $indexEl = $row.find('.plan-index');
+			var rowLabel = $.trim($indexEl.text()) || String(idx + 1);
+			var rowColor = $indexEl.css('background-color');
+			if (!rowColor || rowColor === 'rgba(0, 0, 0, 0)' || rowColor === 'transparent') {
+				rowColor = themeColors.totalLine;
+			}
+
+			// LATER: Replace 'Row ' + rowLabel with your test name field, e.g.:
+			// var testName = $.trim($row.find('.plan-testname').val()) || ('Row ' + rowLabel);
+			var testName = 'Row ' + rowLabel;
+
+			var tStart    = delay;
+			var tPeak     = delay + rampUp;
+			var tRampDown = delay + rampUp + run;
+			var tEnd      = delay + rampUp + run + rampUp;
+
+			rows.push({
+				label: testName,
+				color: rowColor,
+				robots: robots,
+				tStart: tStart,
+				tPeak: tPeak,
+				tRampDown: tRampDown,
+				tEnd: tEnd
+			});
+
+			timePoints.add(tStart);
+			timePoints.add(tPeak);
+			timePoints.add(tRampDown);
+			timePoints.add(tEnd);
+		});
+
+		var sortedTimes = Array.from(timePoints).sort(function(a, b) { return a - b; });
+		if (sortedTimes.length === 1) {
+			sortedTimes.push(60); // Default 1-minute axis when no rows are active
+		}
+
+		// Build one ECharts line series per row
+		var allSeries = rows.map(function(r) {
+			var rowPoints = sortedTimes.map(function(t) {
+				var val = Math.round(getRowRobotsAtTime(r, t) * 100) / 100;
+				return [t, val];
+			});
+
+			return {
+				name: r.label,
+				type: 'line',
+				symbol: 'circle',
+				symbolSize: 5,
+				showSymbol: true,
+				itemStyle: { color: r.color },
+				lineStyle: { color: r.color, width: 1.8 },
+				z: 2,
+				data: rowPoints
+			};
+		});
+
+		// Build the Total series (drawn on top with z: 3)
+		var totalPoints = sortedTimes.map(function(t) {
+			var sum = 0;
+			rows.forEach(function(r) {
+				sum += getRowRobotsAtTime(r, t);
+			});
+			return [t, Math.round(sum * 100) / 100];
+		});
+
+		allSeries.push({
+			name: 'Total',
+			type: 'line',
+			symbol: 'circle',
+			symbolSize: 6,
+			showSymbol: true,
+			itemStyle: { color: themeColors.totalLine },
+			lineStyle: { color: themeColors.totalLine, width: 2.2 },
+			z: 3,
+			data: totalPoints
+		});
+
+		return {
+			series: allSeries,
+			maxTime: sortedTimes[sortedTimes.length - 1]
+		};
+	}
+
+	// 6. Render / Update the chart
+	function updatePlanGraph() {
+		var colors = getThemeColors();
+		var built = buildAllSeries(colors);
+
+		planChart.setOption({
+			backgroundColor: colors.background,
+			animationDuration: 150,
+			tooltip: {
+				trigger: 'axis',
+				backgroundColor: colors.background,
+				borderColor: colors.gridLine,
+				textStyle: { color: colors.text },
+				formatter: function(params) {
+					if (!params || !params.length) return '';
+
+					// 1. Header timestamp
+					var lines = ['<b>' + formatSecondsToHMS(params[0].value[0]) + '</b>'];
+
+					// 2. Print 'Total' first (which is always the last series pushed so it draws on top with z: 3)
+					var totalParam = params[params.length - 1];
+					lines.push(totalParam.marker + ' ' + totalParam.seriesName + ': <b>' + totalParam.value[1] + '</b>');
+
+					// 3. Loop forward from 0 so Row 1, Row 2, Row 3 appear in exact screen order
+					for (var i = 0; i < params.length - 1; i++) {
+						var p = params[i];
+						lines.push(p.marker + ' ' + p.seriesName + ': <b>' + p.value[1] + '</b>');
+					}
+
+					return lines.join('<br/>');
+				}
+			},
+			grid: {
+				left: 50,
+				right: 25,
+				top: 20,
+				bottom: 55,
+				show: true,
+				borderColor: colors.text
+			},
+			xAxis: {
+				type: 'value',
+				min: 0,
+				max: built.maxTime,
+				axisLine: { lineStyle: { color: colors.text } },
+				axisTick: { lineStyle: { color: colors.text } },
+				splitLine: { show: true, lineStyle: { color: colors.gridLine, opacity: 0.5 } },
+				axisLabel: {
+					color: colors.text,
+					rotate: 35,
+					formatter: function(val) {
+						return formatSecondsToHMS(val);
+					}
+				}
+			},
+			yAxis: {
+				type: 'value',
+				min: 0,
+				minInterval: 1,
+				// Keeps the exact 5% headroom gap above your peak Total (e.g. 40 -> 42)
+				max: function(value) {
+					if (value.max <= 0) return 1;
+					return value.max + Math.max(1, value.max * 0.05);
+				},
+				axisLine: { lineStyle: { color: colors.text } },
+				axisTick: { lineStyle: { color: colors.text } },
+				splitLine: { show: true, lineStyle: { color: colors.gridLine, opacity: 0.5 } },
+				axisLabel: {
+					color: colors.text,
+					showMaxLabel: false, // Hides the top boundary label (e.g., 42) while keeping 40 visible
+					formatter: function(val) {
+						return Number.isInteger(val) ? val : '';
+					}
+				}
+			},
+			series: built.series
+		}, true);
+	}
+
+	// Listen for edits in any Plan row
+	$('#plan-rows-container').on('input change', '.plan-robots, .plan-delay, .plan-rampup, .plan-run', updatePlanGraph);
+
+	// Resize cleanly on window resize or tab switch
+	$(window).on('resize', function() {
+		if ($('#tab-plan').is(':visible')) planChart.resize();
+	});
+
+	$(document).on('tabsactivate', function(event, ui) {
+		if (ui.newPanel.is('#tab-plan')) {
+			planChart.resize();
+			updatePlanGraph();
+		}
+	});
+
+	window.refreshPlanGraph = updatePlanGraph;
+
+    $( "#tab-plan .plan-robots" ).spinner({
+		min: 1,
+		step: 1,
+		start: 10
+    });
+
+	$( "#tab-plan #plan-add" ).button({ "icon": "ui-icon-rfs-add", "showLabel": false });
+	$( "#tab-plan .plan-settings" ).button({ "icon": "ui-icon-rfs-settings", "showLabel": false });
+	$( "#tab-plan .plan-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false });
+	$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false });
+
+	$( "#tab-plan .plan-test" ).selectmenu();
+	// $( "#tab-plan .plan-row" ).controlgroup();
+
+
+	// Initial draw
+	updatePlanGraph();
+});

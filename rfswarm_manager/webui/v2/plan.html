@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>RFS Run</title>
+		
+		<link rel="stylesheet" href="css/plan.css">
+
+
+		<script src="js/rfs-plan.js"></script>
+
+		
+		<style>
+
+		</style>
+	</head>
+	<body>
+
+		<!-- Graph container capped at 45% viewport height (never exceeds 50%) -->
+		<div id="plan-chart" class="ui-widget-content ui-corner-all" ></div>
+
+		<!-- Your Plan Rows Table/Grid below the graph -->
+		<div id="plan-rows-container">
+			<div class="plan-headings" data-enabled="true">
+				<span  data-i18n="tabs.plan.index">index</span>
+				<span  data-i18n="tabs.plan.robots">robots</span>
+				<span  data-i18n="tabs.plan.delay">delay</span>
+				<span  data-i18n="tabs.plan.rampup">rampup</span>
+				<span  data-i18n="tabs.plan.run">run</span>
+				<span  data-i18n="tabs.plan.file">file</span>
+				<span  data-i18n="tabs.plan.test">test</span>
+				<span  data-i18n="tabs.plan.settings">settings</span>
+				<span  data-i18n="tabs.plan.copy">copy</span>
+				<button type="button" id="plan-add" class="plan-add" data-i18n="[title]tabs.plan.add;[aria-label]tabs.plan.add">add</button>
+			</div>
+
+			<div class="plan-row" data-enabled="true">
+				<span class="plan-index" style="background-color: #008000; color: #fff;">1</span>
+				<input type="text" class="plan-robots" value="15" width="3" min="0">
+				<input type="text" class="plan-delay textinput ui-widget ui-widget-content ui-corner-all" value="00:00:00">		
+				<input type="text" class="plan-rampup textinput ui-widget ui-widget-content ui-corner-all" value="00:30:00">
+				<input type="text" class="plan-run textinput ui-widget ui-widget-content ui-corner-all" value="02:00:00">
+				<div class="input-fileselector">
+					<input type="text" class="plan-file ui-widget-content ui-corner-left" value="/path/to/robotfile" disabled/>
+					<button type="button" class="ui-button ui-widget ui-corner-right plan-file-browse">...</button>
+				</div>
+				<select class="plan-test">
+					<option disabled="" hidden="true"></option>
+					<option value="Test Name A" selected>Test Name A</option>
+					<option value="Test Name B" >Test Name B</option>
+					<option value="Test Name C" >Test Name C</option>
+					<option value="Test Name D" >Test Name D</option>
+				</select>
+				<button type="button" class="ui-button ui-widget ui-corner-right plan-settings" >settings</button>
+				<button type="button" class="ui-button ui-widget ui-corner-right plan-copy">copy</button>
+				<button type="button" class="ui-button ui-widget ui-corner-right plan-remove" >remove</button>
+			</div>
+			<div class="plan-row" data-enabled="true">
+				<span class="plan-index" style="background-color: #800000; color: #fff;">2</span>
+				<input type="text" class="plan-robots" value="10" min="0">
+				<input type="text" class="plan-delay textinput ui-widget ui-widget-content ui-corner-all" value="00:00:00">		
+				<input type="text" class="plan-rampup textinput ui-widget ui-widget-content ui-corner-all" value="00:30:00">
+				<input type="text" class="plan-run textinput ui-widget ui-widget-content ui-corner-all" value="02:00:00">
+				<div class="input-fileselector">
+					<input type="text" class="plan-file ui-widget-content ui-corner-left" value="/path/to/robotfile" disabled/>
+					<button type="button" class="ui-button ui-widget ui-corner-right plan-file-browse">...</button>
+				</div>
+				<select class="plan-test">
+					<option disabled="" hidden="true"></option>
+					<option value="Test Name A" selected>Test Name A</option>
+					<option value="Test Name B" >Test Name B</option>
+					<option value="Test Name C" >Test Name C</option>
+					<option value="Test Name D" >Test Name D</option>
+				</select>
+				<button type="button" class="ui-button ui-widget ui-corner-right plan-settings" >settings</button>
+				<button type="button" class="ui-button ui-widget ui-corner-right plan-copy">copy</button>
+				<button type="button" class="ui-button ui-widget ui-corner-right plan-remove" >remove</button>
+			</div>
+		</div>
+
+
+	</body>
+</html>
