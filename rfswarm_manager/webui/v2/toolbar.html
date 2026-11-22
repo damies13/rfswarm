@@ -15,7 +15,7 @@
 				$( "#toolbar #tbar-stop-test" ).button({ "icon": "ui-icon-rfs-stop", "showLabel": false });
 				$( "#toolbar #tbar-csv-export" ).button({ "icon": "ui-icon-rfs-export", "showLabel": false });
 
-				$('#toolbar-status-text').text('Running: 12 Agents');
+				// $('#toolbar-status-text').text('Running: 12 Agents');
 				
 				$( "#toolbar .toolbar" ).controlgroup();
 			});
@@ -42,11 +42,81 @@
 
 				<!-- 2. Right-aligned Control Group with static info display -->
 				<div id="toolbar-info" class="controlgroup">
-					<span id="toolbar-status-text" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
-						Ready
+
+					<span id="toolbar-starttime" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						<div class="info-line">
+							<span id="starttime-label" data-i18n="toolbar.starttime">starttime</span>
+						</div>
+						<div class="info-line">
+							<span id="starttime-value">--:--:--</span>
+						</div>
 					</span>
+					<span id="toolbar-elapstime" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						<div class="info-line">
+							<span id="elapstime-label" data-i18n="toolbar.elapstime">elapstime</span>
+						</div>
+						<div class="info-line">
+							<span id="elapstime-value">--:--:--</span>
+						</div>
+					</span>
+
+					<span id="toolbar-robot-text" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						<div class="info-line">
+							<span id="robot-label" data-i18n="toolbar.info.robots">robots</span>
+						</div>
+						<div class="info-line">
+							<span id="robot-assigned-label" data-i18n="toolbar.info.assgn">assgn</span>
+							<span id="robot-assigned-value">0</span>
+							<span id="robot-running-label" data-i18n="toolbar.info.run">run</span>
+							<span id="robot-running-value">0</span>
+						</div>
+					</span>
+					<span id="toolbar-mon-text" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						<div class="info-line">
+							<span id="mon-label" data-i18n="toolbar.info.monitors">monitors</span>
+						</div>
+						<div class="info-line">
+							<span id="mon-assigned-label" data-i18n="toolbar.info.assgn">assgn</span>
+							<span id="mon-assigned-value">0</span>
+							<span id="mon-running-label" data-i18n="toolbar.info.run">run</span>
+							<span id="mon-running-value">0</span>
+						</div>
+					</span>
+					<!-- <span id="toolbar-robot-text" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						<div class="info-line">
+							<span id="robot-assigned-label" data-i18n="toolbar.info.robotassgn">mon assign</span>
+							<span id="robot-assigned-value">0</span>
+						</div>
+						<div class="info-line">
+							<span id="robot-running-label" data-i18n="toolbar.info.robotrun">mon run</span>
+							<span id="robot-running-value">0</span>
+						</div>
+					</span> -->
+					<!-- <span id="toolbar-mon-text" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						<div class="info-line">
+							<span id="mon-assigned-label" data-i18n="toolbar.info.monassgn">mon assign</span>
+							<span id="mon-assigned-value">0</span>
+						</div>
+						<div class="info-line">
+							<span id="mon-running-label" data-i18n="toolbar.info.monrun">mon run</span>
+							<span id="mon-running-value">0</span>
+						</div>
+					</span> -->
+
+					<span id="toolbar-finishtime" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">
+						<div class="info-line">
+							<span id="finishtime-label" data-i18n="toolbar.finishtime">finishtime</span>
+						</div>
+						<div class="info-line">
+							<span id="finishtime-value">--:--:--</span>
+						</div>
+					</span>
+
 					<!-- Any right-side interactive buttons can follow here -->
 				</div>
+
+				<!-- 1. Flexible Spacer: Styled like a button, stretches to fill remaining width, never depresses -->
+				<div id="toolbar-spacer" class="ui-widget ui-state-default ui-corner-all toolbar-static-box">&nbsp;</div>
 
 			</div>
 		</div>

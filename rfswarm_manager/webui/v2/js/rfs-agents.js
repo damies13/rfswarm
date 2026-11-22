@@ -76,6 +76,8 @@ $(document).ready(function() {
 
 	function pollBackendForUpdates() {
 		// --- TEMPORARY MOCK DATA (Matched to your real column keys) ---
+		if ( agentsdata.length > 100 ) { return; }
+
 		var lastsee = new Date().toLocaleString('sv-SE');
 
 		var newRow = {

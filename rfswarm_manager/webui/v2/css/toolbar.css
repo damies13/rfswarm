@@ -45,10 +45,14 @@
 /* Individual info spans styled identically to jQuery UI buttons without click depression */
 #toolbar-info > span {
 	display: flex;
-	align-items: center;
-	padding: 0 12px;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;       /* Centers every line horizontally inside the panel */
+	text-align: center;
+	padding: 2px 10px;
 	font-family: inherit;
-	font-size: 1em;
+	font-size: 0.8em;
+	line-height: 1.0;
 	font-weight: normal;
 	cursor: default;
 	user-select: none;
@@ -58,6 +62,13 @@
 /* Single-pixel divider when placing multiple spans inside #toolbar-info */
 #toolbar-info > span + span {
 	margin-left: -1px;
+}
+
+/* Aligns label on the left and value on the right of each line */
+#toolbar-info .info-line {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
 }
 
 #toolbar .ui-icon {

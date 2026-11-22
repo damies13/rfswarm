@@ -73,6 +73,8 @@ $(document).ready(function() {
 
 	function pollBackendForUpdates() {
 		// --- TEMPORARY MOCK DATA (Matched to your real column keys) ---
+		if ( rundata.length > 100 ) { return; }
+
 		var newRow = {
 			index: nextRowId,
 			iter: 1,
