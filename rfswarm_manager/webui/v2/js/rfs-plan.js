@@ -240,6 +240,115 @@ $(document).ready(function() {
 		}, true);
 	}
 
+	function randhex() {
+		return Math.floor(Math.random() * 16).toString(16);
+	}
+
+	function randRGBval() {
+		return randhex() + "" + randhex();
+	}
+
+	function addPlanRow() {
+
+		// colour:#59cf85 index.html line 130 > injectedScript:258:11		light
+		// colour:#71b047 index.html line 130 > injectedScript:258:11		light
+		// colour:#40014e index.html line 130 > injectedScript:258:11		dark
+		// colour:#af 1a d6	islight:1
+
+		var index = $('.plan-row').length + 1;
+
+		var r = randRGBval();
+		var g = randRGBval();
+		var b = randRGBval();
+
+		// islight = 0
+		// if (parseInt(r, 16) < 128) { islight += 1; }
+		// if (parseInt(g, 16) < 128) { islight += 1; }
+		// if (parseInt(b, 16) < 128) { islight += 1; }
+
+		// fontcolour = "#000";
+		// if (islight > 1 ) { fontcolour = "#fff"; }
+
+		var darkness = 0;
+		darkness += parseInt(r, 16) / 64;
+		darkness += parseInt(g, 16) / 64;
+		darkness += parseInt(b, 16) / 64;
+
+		fontcolour = "#000";
+		if (darkness < 6 ) { fontcolour = "#fff"; }
+
+		var colour = "#" + r + g + b;
+		// console.log("colour:"+colour + "	islight:"+islight);
+		console.log("colour:"+colour + "	darkness:"+darkness);
+
+		// <div class="plan-row" data-enabled="true">
+		// 	<span class="plan-index" style="background-color: #800000; color: #fff;">2</span>
+		// 	<input type="text" class="plan-robots" value="10" min="0">
+		// 	<input type="text" class="plan-delay textinput ui-widget ui-widget-content ui-corner-all" value="00:00:00">		
+		// 	<input type="text" class="plan-rampup textinput ui-widget ui-widget-content ui-corner-all" value="00:30:00">
+		// 	<input type="text" class="plan-run textinput ui-widget ui-widget-content ui-corner-all" value="02:00:00">
+		// 	<div class="input-fileselector">
+		// 		<input type="text" class="plan-file ui-widget-content ui-corner-left" value="/path/to/robotfile" disabled/>
+		// 		<button type="button" class="ui-button ui-widget ui-corner-right plan-file-browse">...</button>
+		// 	</div>
+		// 	<select class="plan-test">
+		// 		<option disabled="" hidden="true"></option>
+		// 		<option value="Test Name A" selected>Test Name A</option>
+		// 		<option value="Test Name B" >Test Name B</option>
+		// 		<option value="Test Name C" >Test Name C</option>
+		// 		<option value="Test Name D" >Test Name D</option>
+		// 	</select>
+		// 	<button type="button" class="ui-button ui-widget ui-corner-right plan-settings" >settings</button>
+		// 	<button type="button" class="ui-button ui-widget ui-corner-right plan-copy">copy</button>
+		// 	<button type="button" class="ui-button ui-widget ui-corner-right plan-remove" >remove</button>
+		// </div>
+
+		const newRow = $("<div>", { class: "plan-row", "data-enabled": "true" }).append(
+			$("<span>", { class:"plan-index", style:"background-color: "+colour+"; color: "+fontcolour+";" , text: index }),
+			$("<input>", { type:"text", class:"plan-robots", value:"10", min:"0" }),
+			$("<input>", { type:"text", class:"plan-delay textinput ui-widget ui-widget-content ui-corner-all", value:"00:00:00" }),
+			$("<input>", { type:"text", class:"plan-rampup textinput ui-widget ui-widget-content ui-corner-all", value:"00:30:00" }),
+			$("<input>", { type:"text", class:"plan-run textinput ui-widget ui-widget-content ui-corner-all", value:"02:00:00" }),
+			$("<div>", { class:"input-fileselector" }).append(
+				$("<input>", { type:"text", class:"plan-file ui-widget-content ui-corner-left", value:"/path/to/robotfile", disabled: "" }),
+				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-file-browse", text: "..." })
+			),
+			$("<select>", { class:"plan-test" }).append(
+				$("<option>", { disabled:"", hidden:"true" }),
+				$("<option>", { value:"Test Name A", selected: "", text: "Test Name A" }),
+				$("<option>", { value:"Test Name B", text: "Test Name B" }),
+				$("<option>", { value:"Test Name C", text: "Test Name C" }),
+				$("<option>", { value:"Test Name D", text: "Test Name D" })
+			),
+			$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-settings", text: "settings" }),
+			$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-copy", text: "copy" }),
+			$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-remove", text: "remove" })
+		);
+
+		$("#plan-rows-container").append(newRow);
+
+
+		// Apply jqueryui stlying to elements
+
+		$( "#tab-plan .plan-robots" ).spinner({
+			min: 1,
+			step: 1,
+			start: 10
+		});
+
+		$( "#tab-plan .plan-settings" ).button({ "icon": "ui-icon-rfs-settings", "showLabel": false });
+		$( "#tab-plan .plan-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false });
+		$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false });
+
+		$( "#tab-plan .plan-test" ).selectmenu();
+		// $( "#tab-plan .plan-row" ).controlgroup();
+
+		// update graph
+
+		updatePlanGraph();
+	}
+
+
 	// Listen for edits in any Plan row
 	$('#plan-rows-container').on('input change', '.plan-robots, .plan-delay, .plan-rampup, .plan-run', updatePlanGraph);
 
@@ -257,21 +366,13 @@ $(document).ready(function() {
 
 	window.refreshPlanGraph = updatePlanGraph;
 
-    $( "#tab-plan .plan-robots" ).spinner({
-		min: 1,
-		step: 1,
-		start: 10
-    });
 
 	$( "#tab-plan #plan-add" ).button({ "icon": "ui-icon-rfs-add", "showLabel": false });
-	$( "#tab-plan .plan-settings" ).button({ "icon": "ui-icon-rfs-settings", "showLabel": false });
-	$( "#tab-plan .plan-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false });
-	$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false });
-
-	$( "#tab-plan .plan-test" ).selectmenu();
-	// $( "#tab-plan .plan-row" ).controlgroup();
+	$( "#tab-plan #plan-add" ).on("click", addPlanRow);
 
 
 	// Initial draw
 	updatePlanGraph();
+	addPlanRow();
+
 });
