@@ -303,26 +303,45 @@ $(document).ready(function() {
 		// 	<button type="button" class="ui-button ui-widget ui-corner-right plan-remove" >remove</button>
 		// </div>
 
-		const newRow = $("<div>", { class: "plan-row", "data-enabled": "true" }).append(
+		const newRow = $("<div>", { class: "plan-row divrow", "data-enabled": "true" }).append(
 			$("<span>", { class:"plan-index", style:"background-color: "+colour+"; color: "+fontcolour+";" , text: index }),
-			$("<input>", { type:"text", class:"plan-robots", value:"10", min:"0" }),
-			$("<input>", { type:"text", class:"plan-delay textinput ui-widget ui-widget-content ui-corner-all", value:"00:00:00" }),
-			$("<input>", { type:"text", class:"plan-rampup textinput ui-widget ui-widget-content ui-corner-all", value:"00:30:00" }),
-			$("<input>", { type:"text", class:"plan-run textinput ui-widget ui-widget-content ui-corner-all", value:"02:00:00" }),
-			$("<div>", { class:"input-fileselector" }).append(
-				$("<input>", { type:"text", class:"plan-file ui-widget-content ui-corner-left", value:"/path/to/robotfile", disabled: "" }),
-				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-file-browse", text: "..." })
+			$("<span>",).append(
+				$("<input>", { type:"text", class:"plan-robots", value:"10", min:"0" })
 			),
-			$("<select>", { class:"plan-test" }).append(
-				$("<option>", { disabled:"", hidden:"true" }),
-				$("<option>", { value:"Test Name A", selected: "", text: "Test Name A" }),
-				$("<option>", { value:"Test Name B", text: "Test Name B" }),
-				$("<option>", { value:"Test Name C", text: "Test Name C" }),
-				$("<option>", { value:"Test Name D", text: "Test Name D" })
+			$("<span>",).append(
+				$("<input>", { type:"text", class:"plan-delay textinput ui-widget ui-widget-content ui-corner-all", value:"00:00:00" }),
 			),
-			$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-settings", text: "settings" }),
-			$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-copy", text: "copy" }),
-			$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-remove", text: "remove" })
+			$("<span>",).append(
+				$("<input>", { type:"text", class:"plan-rampup textinput ui-widget ui-widget-content ui-corner-all", value:"00:30:00" }),
+			),
+			$("<span>",).append(
+				$("<input>", { type:"text", class:"plan-run textinput ui-widget ui-widget-content ui-corner-all", value:"02:00:00" }),
+			),
+			$("<span>", {class: "col-auto-width"}).append(
+				$("<div>", { class:"input-fileselector" }).append(
+					$("<input>", { type:"text", class:"plan-file ui-widget-content ui-corner-left", value:"/path/to/robotfile", disabled: "" }),
+					$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-file-browse", text: "..." })
+				)
+			),
+			$("<span>",{class: "col-auto-width"}).append(
+				$("<select>", { class:"plan-test" }).append(
+					$("<option>", { disabled:"", hidden:"true" }),
+					$("<option>", { value:"Test Name A", selected: "", text: "Test Name A" }),
+					$("<option>", { value:"Test Name B", text: "Test Name B" }),
+					$("<option>", { value:"Test Name C", text: "Test Name Test Name Test Name Test Name Test Name C" }),
+					$("<option>", { value:"Test Name D", text: "Test Name D" })
+				),
+			),
+			$("<span>",).append(
+				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-settings", text: "settings" })
+			),
+			$("<span>",).append(
+				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-copy", text: "copy" })
+			),
+			$("<span>",).append(
+				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-remove", text: "remove" })
+			)
+			
 		);
 
 		$("#plan-rows-container").append(newRow);

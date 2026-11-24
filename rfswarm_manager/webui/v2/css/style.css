@@ -60,25 +60,36 @@ body {
 }
 
 .divtable {
-  display: grid;
-  grid-template-columns: max-content 1fr;
+	display: table;
+	width: 100%;
 }
 
 .divrow {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
+	display: table-row;
 }
 
 .divrow > span {
-  padding-right: 10px;
-  padding-bottom: 10px;
+	display: table-cell;
+	padding-right: 1px;
+	padding-bottom: 1px;
+	width: 1%;
+	white-space: nowrap;
+	text-align: center;
+}
+
+.col-auto-width
+{
+	width: auto !important;
+}
+
+.col-auto-width .ui-selectmenu-button {
+	width: -moz-available !important;
 }
 
 
 .input-fileselector {
   display: flex;
-  max-width: 350px;
+  /* max-width: 350px; */
 }
 
 .input-fileselector input {
