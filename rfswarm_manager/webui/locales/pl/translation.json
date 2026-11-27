@@ -70,6 +70,28 @@
 			"about": "O programie RFSwarm"
 		}
 	},
+	"toolbar": {
+		"starttime": "Czas rozpoczęcia",
+		"elapstime": "Czas trwania",
+		"finishtime": "Czas zakończenia",
+		"endtime": "Czas końca",
+		"Uploadstatus": {
+			"name": "Status przesyłania",
+			"wait": "Oczekiwanie na test",
+			"inprog": "Przesyłanie w toku",
+			"compl": "Zakończono"
+		},
+		"info": {
+			"monitors": "Monitory",
+			"robots": "Roboty",
+			"run": "Uruchomione",
+			"assgn": "Przypisane",
+			"monassgn": "Przypisane monitory",
+			"monrun": "Uruchomione monitory",
+			"robotassgn": "Przypisane roboty",
+			"robotrun": "Uruchomione roboty"
+		}
+	},
 	"tabs": {
 		"plan": {
 			"name": "Plan",
@@ -101,12 +123,15 @@
 		"run": {
 			"name": "Uruchomienie",
 			"resname": "Nazwa Wyniku",
+			"index": "Indeks",
+			"iter": "Iteracja",
+			"seqce": "Sekwencja",
 			"result": "Wynik",
 			"count": "Liczba",
 			"min": "Minimum",
 			"avg": "Średnia",
 			"max": "Maksimum",
-			"stddev": "Odchylenie Standardowe",
+			"stddev": "Odch. std",
 			"pass": "Zaliczone",
 			"fail": "Niezaliczone",
 			"other": "Inne",
@@ -120,6 +145,14 @@
 		"agents": {
 			"name": "Agenci",
 			"status": "Status",
+			"statuses": {
+				"ready": "Gotowy",
+				"running": "Uruchomiony",
+				"stopping": "Zatrzymywanie",
+				"warning": "Ostrzeżenie",
+				"critical": "Krytyczny",
+				"uploading": "Przesyłanie"
+			},
 			"agent": "Agent",
 			"lastseen": "Ostatni kontakt",
 			"robots": "Roboty",
@@ -145,15 +178,20 @@
 			"slack": "Slack",
 			"issues": "Zgłaszanie Problemów / Znane Błędy",
 			"features": "Sugestie Dotyczące Funkcji",
-			"donate": "Wesprzyj",
+			"donate": "Przekaż darowiznę",
 			"github": "GitHub",
 			"paypal": "PayPal",
 			"sponsors": "Sponsorzy"
 		}
 	},
 	"dialogues": {
+		"ok": "Zapisz",
+		"cancel": "Anuluj",
+		"enabled": "Włączone",
 		"scenariosettings": {
 			"name": "Ustawienia Scenariusza",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"tabs": {
 				"scenario": {
 					"name": "Scenariusz",
@@ -163,6 +201,7 @@
 						"error": "Tylko w Przypadku Błędu",
 						"deferred": "Wszystkie Odroczone"
 					},
+					"unique": "Unikalne według",
 					"index": "Indeks",
 					"itern": "Iteracja",
 					"sqnce": "Sekwencja",
@@ -183,7 +222,7 @@
 					"inctsttime": "Dołącz Czas Testu",
 					"repeater": "Powtarzanie Testów",
 					"injsleep": "Wstrzyknij Pauzę",
-					"injsleepen": "Włączone",
+					"injsleepen": "$t(dialogues.enabled)",
 					"injsleepmin": "Minimum",
 					"injsleepmax": "Maksymalny",
 					"excsleep": "Wyklucz uśpienie",
@@ -191,7 +230,7 @@
 					"excsleepinj": "Wstrzyknięte",
 					"excsleepall": "Wszystko",
 					"pacing": "Zastosuj pacing",
-					"pacingtime": "Czas (s)",
+					"pacingtime": "Czas",
 					"pacingstart": "Od początku",
 					"pacingend": "Od końca",
 					"dislogs": "Wyłącz logi",
@@ -217,6 +256,8 @@
 		},
 		"schedulestart": {
 			"name": "Zaplanuj start",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"disabled": "Wyłączone",
 			"enabled": "Włączone",
 			"time": "Zaplanowany czas",
@@ -224,6 +265,8 @@
 		},
 		"testrowsettings": {
 			"name": "Ustawienia dla wiersza testu {{index}}",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"namemode": "Tryb Nazewnictwa",
 			"namemodeopt": {
 				"default": "Domyślny",

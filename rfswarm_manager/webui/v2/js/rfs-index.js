@@ -60,7 +60,16 @@ $(function() {
         initThemeSwitcher();
     });
 
-	$( "input[title]" ).tooltip();
+	// $( "input[title]" ).tooltip();
+
+	$(document).tooltip({
+		items: "input[data-i18n-tooltip]",
+		content: function() {
+		const key = $(this).data("i18n-tooltip");
+		return i18next.t(key);
+		}
+	});
+
 
 });
 

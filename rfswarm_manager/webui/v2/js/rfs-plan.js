@@ -85,8 +85,8 @@ $(document).ready(function() {
 			}
 
 			// LATER: Replace 'Row ' + rowLabel with your test name field, e.g.:
-			// var testName = $.trim($row.find('.plan-testname').val()) || ('Row ' + rowLabel);
-			var testName = 'Row ' + rowLabel;
+			var testName = ( rowLabel + ' ' + $.trim($row.find('.plan-test').val())) || ('Row ' + rowLabel);
+			// var testName = 'Row ' + rowLabel;
 
 			var tStart    = delay;
 			var tPeak     = delay + rampUp;
@@ -333,13 +333,13 @@ $(document).ready(function() {
 				),
 			),
 			$("<span>",).append(
-				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-settings", text: "settings" })
+				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-settings", text: "settings", "data-i18n":"[title]tabs.plan.settings;[aria-label]tabs.plan.settings" })
 			),
 			$("<span>",).append(
-				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-copy", text: "copy" })
+				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-copy", text: "copy", "data-i18n":"[title]tabs.plan.copy;[aria-label]tabs.plan.copy" })
 			),
 			$("<span>",).append(
-				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-remove", text: "remove" })
+				$("<button>", { type: "button", class: "ui-button ui-widget ui-corner-right plan-remove", text: "remove", "data-i18n":"[title]tabs.plan.remove;[aria-label]tabs.plan.remove" })
 			)
 			
 		);
@@ -352,12 +352,22 @@ $(document).ready(function() {
 		$( "#tab-plan .plan-robots" ).spinner({
 			min: 1,
 			step: 1,
-			start: 10
+			start: 10,
+			spin: function(event, ui) {
+				// Fires during arrow click or mouse wheel scroll.
+				// Note: 'ui.value' holds the NEW value; $(this).val() still holds the OLD value here!
+				$(this).val(ui.value); 
+				updatePlanGraph();
+			},
+			stop: function(event, ui) {
+				// Fires after spinning stops or when typing manually and blurring/pressing Enter
+				updatePlanGraph();
+			}
 		});
 
 		$( "#tab-plan .plan-settings" ).button({ "icon": "ui-icon-rfs-settings", "showLabel": false });
 		$( "#tab-plan .plan-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false });
-		$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false });
+		$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false }).off("click").on("click", handleRemoveRow);
 
 		$( "#tab-plan .plan-test" ).selectmenu();
 		// $( "#tab-plan .plan-row" ).controlgroup();
@@ -365,8 +375,24 @@ $(document).ready(function() {
 		// update graph
 
 		updatePlanGraph();
+		$('.plan-row').localize();
 	}
 
+	function handleRemoveRow() {
+		// 'this' is the specific .remove-btn that was clicked
+		// .closest(".row") walks up the DOM to find its wrapping row
+		$(this).closest(".plan-row").remove();
+		updateRowIndexes();
+		updatePlanGraph();
+	}
+
+	function updateRowIndexes() {
+		$("#plan-rows-container .plan-row .plan-index").each(function(index) {
+			// 'index' is 0-based (0, 1, 2...), so add 1 for human-readable numbering
+			console.log('index:' + (index +1))
+			$(this).text(index + 1);
+		});
+	}
 
 	// Listen for edits in any Plan row
 	$('#plan-rows-container').on('input change', '.plan-robots, .plan-delay, .plan-rampup, .plan-run', updatePlanGraph);
@@ -388,6 +414,12 @@ $(document).ready(function() {
 
 	$( "#tab-plan #plan-add" ).button({ "icon": "ui-icon-rfs-add", "showLabel": false });
 	$( "#tab-plan #plan-add" ).on("click", addPlanRow);
+
+	$("#plan-rows-container").on("selectmenuchange", ".plan-test", function(event, ui) {
+		updatePlanGraph();
+	});
+
+
 
 
 	// Initial draw

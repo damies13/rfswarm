@@ -70,6 +70,28 @@
 			"about": "RFSwarm 정보"
 		}
 	},
+	"toolbar": {
+		"starttime": "시작 시간",
+		"elapstime": "경과 시간",
+		"finishtime": "종료 시간",
+		"endtime": "완료 시간",
+		"Uploadstatus": {
+			"name": "업로드 상태",
+			"wait": "테스트 대기 중",
+			"inprog": "업로드 중",
+			"compl": "완료됨"
+		},
+		"info": {
+			"monitors": "모니터",
+			"robots": "로봇",
+			"run": "실행 중",
+			"assgn": "할당됨",
+			"monassgn": "할당된 모니터",
+			"monrun": "실행 중인 모니터",
+			"robotassgn": "할당된 로봇",
+			"robotrun": "실행 중인 로봇"
+		}
+	},
 	"tabs": {
 		"plan": {
 			"name": "계획",
@@ -101,6 +123,9 @@
 		"run": {
 			"name": "실행",
 			"resname": "결과 이름",
+			"index": "색인",
+			"iter": "반복",
+			"seqce": "시퀀스",
 			"result": "결과",
 			"count": "개수",
 			"min": "최소",
@@ -120,6 +145,14 @@
 		"agents": {
 			"name": "에이전트",
 			"status": "상태",
+			"statuses": {
+				"ready": "준비됨",
+				"running": "실행 중",
+				"stopping": "중지 중",
+				"warning": "경고",
+				"critical": "심각",
+				"uploading": "업로드 중"
+			},
 			"agent": "에이전트",
 			"lastseen": "마지막 접속",
 			"robots": "로봇",
@@ -152,8 +185,13 @@
 		}
 	},
 	"dialogues": {
+		"ok": "저장",
+		"cancel": "취소",
+		"enabled": "활성화됨",
 		"scenariosettings": {
 			"name": "시나리오 설정",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"tabs": {
 				"scenario": {
 					"name": "시나리오",
@@ -163,6 +201,7 @@
 						"error": "오류 발생 시에만",
 						"deferred": "모두 지연됨"
 					},
+					"unique": "고유 기준",
 					"index": "색인",
 					"itern": "반복",
 					"sqnce": "순서",
@@ -183,7 +222,7 @@
 					"inctsttime": "테스트 시간 포함",
 					"repeater": "테스트 반복기",
 					"injsleep": "대기 시간 삽입",
-					"injsleepen": "사용",
+					"injsleepen": "$t(dialogues.enabled)",
 					"injsleepmin": "최소",
 					"injsleepmax": "최대",
 					"excsleep": "대기 시간 제외",
@@ -191,7 +230,7 @@
 					"excsleepinj": "주입된 항목만",
 					"excsleepall": "모두",
 					"pacing": "페이싱 적용",
-					"pacingtime": "시간 (초)",
+					"pacingtime": "시간",
 					"pacingstart": "시작 시점부터",
 					"pacingend": "종료 시점부터",
 					"dislogs": "로그 비활성화",
@@ -217,6 +256,8 @@
 		},
 		"schedulestart": {
 			"name": "시작 예약",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"disabled": "사용 안 함",
 			"enabled": "사용",
 			"time": "예약 시간",
@@ -224,6 +265,8 @@
 		},
 		"testrowsettings": {
 			"name": "테스트 행 {{index}} 설정",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
 			"namemodeopt": {
 				"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
