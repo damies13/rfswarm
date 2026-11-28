@@ -60,10 +60,11 @@ $(document).ready(function() {
 		}
 	}
 
-	// 5. Build individual colored series for each enabled row + the Total series
+	// 5. Build individual colored series + Total series (dotted whenever a segment ramps down, solid otherwise)
 	function buildAllSeries(themeColors) {
 		var rows = [];
-		var timePoints = new Set([0]);
+		var timePoints = new Set();
+		timePoints.add(0);
 
 		$('#plan-rows-container .plan-row').each(function(idx) {
 			var $row = $(this);
@@ -76,7 +77,6 @@ $(document).ready(function() {
 
 			if (robots <= 0) return;
 
-			// Read the row's label and background color directly from .plan-index
 			var $indexEl = $row.find('.plan-index');
 			var rowLabel = $.trim($indexEl.text()) || String(idx + 1);
 			var rowColor = $indexEl.css('background-color');
@@ -84,9 +84,8 @@ $(document).ready(function() {
 				rowColor = themeColors.totalLine;
 			}
 
-			// LATER: Replace 'Row ' + rowLabel with your test name field, e.g.:
-			var testName = ( rowLabel + ' ' + $.trim($row.find('.plan-test').val())) || ('Row ' + rowLabel);
-			// var testName = 'Row ' + rowLabel;
+			var selectedTest = $.trim($row.find('.plan-test').val());
+			var testName = selectedTest ? (rowLabel + ' ' + selectedTest) : ('Row ' + rowLabel);
 
 			var tStart    = delay;
 			var tPeak     = delay + rampUp;
@@ -111,30 +110,94 @@ $(document).ready(function() {
 
 		var sortedTimes = Array.from(timePoints).sort(function(a, b) { return a - b; });
 		if (sortedTimes.length === 1) {
-			sortedTimes.push(60); // Default 1-minute axis when no rows are active
+			sortedTimes.push(60);
 		}
 
-		// Build one ECharts line series per row
-		var allSeries = rows.map(function(r) {
+		var allSeries = [];
+
+		// Splits any point series segment-by-segment: downward slopes -> dotted, flat/upward slopes -> solid
+		function pushSlopeSplitSeries(name, color, width, zIndex, points) {
+			var solidPoints = [];
+			var dottedPoints = [];
+
+			if (points.length === 1) {
+				solidPoints.push(points.at(0));
+			}
+
+			for (var i = 1; i < points.length; i++) {
+				var prevPt = points.at(i - 1);
+				var currPt = points.at(i);
+				var prevT = prevPt.at(0);
+				var prevVal = prevPt.at(1);
+				var currT = currPt.at(0);
+				var currVal = currPt.at(1);
+
+				var isRampingDown = currVal < prevVal;
+
+				if (isRampingDown) {
+					// Add segment to dotted series
+					var lastDotted = dottedPoints.at(-1);
+					if (!lastDotted || lastDotted.at(0) !== prevT || lastDotted.at(1) === null) {
+						dottedPoints.push([prevT, prevVal]);
+					}
+					dottedPoints.push([currT, currVal]);
+
+					// Break solid series so it doesn't bridge across the dotted ramp-down
+					var lastSolid = solidPoints.at(-1);
+					if (!lastSolid || lastSolid.at(1) !== null) {
+						solidPoints.push([currT, null]);
+					}
+				} else {
+					// Add segment to solid series (ramping up or holding steady)
+					var lastSolidPt = solidPoints.at(-1);
+					if (!lastSolidPt || lastSolidPt.at(0) !== prevT || lastSolidPt.at(1) === null) {
+						solidPoints.push([prevT, prevVal]);
+					}
+					solidPoints.push([currT, currVal]);
+
+					// Break dotted series so it doesn't bridge across a solid ramp-up/hold
+					var lastDottedPt = dottedPoints.at(-1);
+					if (!lastDottedPt || lastDottedPt.at(1) !== null) {
+						dottedPoints.push([currT, null]);
+					}
+				}
+			}
+
+			allSeries.push({
+				name: name,
+				type: 'line',
+				symbol: 'circle',
+				symbolSize: zIndex === 3 ? 6 : 5,
+				showSymbol: true,
+				itemStyle: { color: color },
+				lineStyle: { color: color, width: width, type: 'solid' },
+				z: zIndex,
+				data: solidPoints
+			});
+
+			allSeries.push({
+				name: name,
+				type: 'line',
+				symbol: 'circle',
+				symbolSize: zIndex === 3 ? 6 : 5,
+				showSymbol: true,
+				itemStyle: { color: color },
+				lineStyle: { color: color, width: width, type: 'dashed' },
+				z: zIndex,
+				data: dottedPoints
+			});
+		}
+
+		// Build solid/dotted series for each enabled row
+		rows.forEach(function(r) {
 			var rowPoints = sortedTimes.map(function(t) {
 				var val = Math.round(getRowRobotsAtTime(r, t) * 100) / 100;
 				return [t, val];
 			});
-
-			return {
-				name: r.label,
-				type: 'line',
-				symbol: 'circle',
-				symbolSize: 5,
-				showSymbol: true,
-				itemStyle: { color: r.color },
-				lineStyle: { color: r.color, width: 1.8 },
-				z: 2,
-				data: rowPoints
-			};
+			pushSlopeSplitSeries(r.label, r.color, 1.8, 2, rowPoints);
 		});
 
-		// Build the Total series (drawn on top with z: 3)
+		// Build solid/dotted series for the Total line (drawn on top with z: 3)
 		var totalPoints = sortedTimes.map(function(t) {
 			var sum = 0;
 			rows.forEach(function(r) {
@@ -143,21 +206,11 @@ $(document).ready(function() {
 			return [t, Math.round(sum * 100) / 100];
 		});
 
-		allSeries.push({
-			name: 'Total',
-			type: 'line',
-			symbol: 'circle',
-			symbolSize: 6,
-			showSymbol: true,
-			itemStyle: { color: themeColors.totalLine },
-			lineStyle: { color: themeColors.totalLine, width: 2.2 },
-			z: 3,
-			data: totalPoints
-		});
+		pushSlopeSplitSeries('Total', themeColors.totalLine, 2.2, 3, totalPoints);
 
 		return {
 			series: allSeries,
-			maxTime: sortedTimes[sortedTimes.length - 1]
+			maxTime: sortedTimes.at(-1)
 		};
 	}
 
@@ -177,20 +230,26 @@ $(document).ready(function() {
 				formatter: function(params) {
 					if (!params || !params.length) return '';
 
-					// 1. Header timestamp
-					var lines = ['<b>' + formatSecondsToHMS(params[0].value[0]) + '</b>'];
+					var seen = {};
+					var rowLines = [];
+					var totalLine = '';
 
-					// 2. Print 'Total' first (which is always the last series pushed so it draws on top with z: 3)
-					var totalParam = params[params.length - 1];
-					lines.push(totalParam.marker + ' ' + totalParam.seriesName + ': <b>' + totalParam.value[1] + '</b>');
+					params.forEach(function(p) {
+						var val = p.value.at(1);
+						if (val === null || val === undefined || seen[p.seriesName]) return;
+						seen[p.seriesName] = true;
 
-					// 3. Loop forward from 0 so Row 1, Row 2, Row 3 appear in exact screen order
-					for (var i = 0; i < params.length - 1; i++) {
-						var p = params[i];
-						lines.push(p.marker + ' ' + p.seriesName + ': <b>' + p.value[1] + '</b>');
-					}
+						var entry = p.marker + ' ' + p.seriesName + ': <b>' + val + '</b>';
+						if (p.seriesName === 'Total') {
+							totalLine = entry;
+						} else {
+							rowLines.push(entry);
+						}
+					});
 
-					return lines.join('<br/>');
+					var output = ['<b>' + formatSecondsToHMS(params.at(0).value.at(0)) + '</b>'];
+					if (totalLine) output.push(totalLine);
+					return output.concat(rowLines).join('<br/>');
 				}
 			},
 			grid: {
