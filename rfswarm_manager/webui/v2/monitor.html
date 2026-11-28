@@ -15,7 +15,34 @@
 	</head>
 	<body>
 
+		<div id="monitor-before-after" class="ui-widget-content ui-corner-all" >
 
+			<div class="monitor-headings divrow" data-enabled="true">
+				<span  data-i18n="tabs.monitor.before">before</span>
+				<span >
+					<input id="monitor-before" type="text" class="monitor-before textinput ui-widget ui-widget-content ui-corner-all" value="00:00:00">
+				</span>
+				<span  data-i18n="tabs.monitor.after">after</span>
+				<span>
+					<input id="monitor-after" type="text" class="monitor-after textinput ui-widget ui-widget-content ui-corner-all" value="00:00:00">
+				</span>
+				<span class="col-auto-width"></span>
+			</div>
+
+		</div>
+
+		<div id="monitor-rows-container" class="divtable">
+			<div class="monitor-headings divrow" data-enabled="true">
+				<span  data-i18n="tabs.monitor.index">index</span>
+				<span  class="col-auto-width" data-i18n="tabs.monitor.file">file</span>
+				<span  class="col-auto-width" data-i18n="tabs.monitor.test">test</span>
+				<span  data-i18n="tabs.monitor.settings">settings</span>
+				<span  data-i18n="tabs.monitor.copy">copy</span>
+				<span><button type="button" id="monitor-add" class="monitor-add" data-i18n="[title]tabs.monitor.add;[aria-label]tabs.monitor.add">add</button></span>
+			</div>
+
+		</div>
+		
 
 	</body>
 </html>

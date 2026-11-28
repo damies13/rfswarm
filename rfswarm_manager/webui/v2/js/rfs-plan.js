@@ -426,7 +426,7 @@ $(document).ready(function() {
 
 		$( "#tab-plan .plan-settings" ).button({ "icon": "ui-icon-rfs-settings", "showLabel": false });
 		$( "#tab-plan .plan-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false });
-		$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false }).off("click").on("click", handleRemoveRow);
+		$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false }).off("click").on("click", handlePlanRemoveRow);
 
 		$( "#tab-plan .plan-test" ).selectmenu();
 		// $( "#tab-plan .plan-row" ).controlgroup();
@@ -437,7 +437,7 @@ $(document).ready(function() {
 		$('.plan-row').localize();
 	}
 
-	function handleRemoveRow() {
+	function handlePlanRemoveRow() {
 		// 'this' is the specific .remove-btn that was clicked
 		// .closest(".row") walks up the DOM to find its wrapping row
 		$(this).closest(".plan-row").remove();
