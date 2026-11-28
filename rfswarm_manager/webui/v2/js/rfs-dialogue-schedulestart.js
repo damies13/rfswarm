@@ -1,8 +1,9 @@
 
 $( function() {
 
+    const $dialog = $( "#dialogue-schedulestart" );
 
-	$( "#dialogue-schedulestart" ).dialog({
+    $dialog.dialog({
 		autoOpen: false,
 		// show: {
 		// 	effect: "blind",
@@ -13,5 +14,18 @@ $( function() {
 		// 	duration: 1000
 		// }
 	});
+
+    $("#btn-schedulestart-ok, #btn-schedulestart-cancel").button();
+
+	// Save button click handler
+	$("#btn-schedulestart-ok").on("click", function() {
+		$dialog.dialog("close");
+	});
+
+	// Cancel button click handler
+	$("#btn-schedulestart-cancel").on("click", function() {
+		$dialog.dialog("close");
+	});
+
 
 } );
