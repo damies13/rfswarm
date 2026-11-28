@@ -5,6 +5,7 @@ function finished_loading() {
 	// planChart.resize();
 	// Recalculate dimensions for both planChart and all registered AppDataTables
 	$(window).trigger('resize');
+	console.log("finished_loading");
 }
 
 

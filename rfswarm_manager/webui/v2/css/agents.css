@@ -53,3 +53,21 @@
 #tab-agents th.wrap-header .dt-column-title {
 	max-width: 75px;
 }
+
+/* Automatically creates a subtle alternating row tint from the active jQuery UI theme's text color */
+#tab-agents table.dataTable.stripe > tbody > tr:nth-child(odd) > *,
+#tab-agents table.dataTable.display > tbody > tr:nth-child(odd) > * {
+	box-shadow: inset 0 0 0 9999px color-mix(in srgb, currentColor 8%, transparent) !important;
+}
+
+/* Also make hover highlight visible in both light and dark jQuery UI themes */
+#tab-agents table.dataTable.hover > tbody > tr:hover > *,
+#tab-agents table.dataTable.display > tbody > tr:hover > * {
+	box-shadow: inset 0 0 0 9999px color-mix(in srgb, currentColor 16%, transparent) !important;
+}
+
+#tab-agents table.dataTable > tbody > tr > td {
+	border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent) !important;
+}
+
+

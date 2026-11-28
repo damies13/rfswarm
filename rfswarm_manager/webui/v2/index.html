@@ -92,25 +92,43 @@
 	<body class="ui-widget-content">
 
 
-		<div id="loading" style="text-align: center;">
+		<div id="loading">
 
 			<style>
+			#loading {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				height: 100vh;
+				width: 100%;
+			}
+
+			/* Ensures $('#loading').attr('hidden', true) still hides it when display: flex is set */
+			#loading[hidden] {
+				display: none;
+			}
+
 			@keyframes spin {
 				from { transform: rotate(0deg); }
 				to { transform: rotate(360deg); }
 			}
 
-			.spinning {
+			#loading .spinning {
 				animation: spin 3s linear infinite;
 			}
+
+			#loading img {
+				max-height: 30vh; 
+				max-width: 30vw;
+			}
+
 			</style>
 
-			<img src="/webui/images/rfswarm-manager-1024.png" class="spinning" style="max-height: 30%;max-width: 30%;" />
-			<p>
-				Loading ....
-			</p>
+			<img src="/webui/images/rfswarm-manager-1024.png" class="spinning" />
 
 		</div>
+
 		<div id="app-ui" hidden>
 
 			<div id="menubar-pannel"></div>
