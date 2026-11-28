@@ -91,37 +91,59 @@
 	</head>
 	<body class="ui-widget-content">
 
-		<div id="menubar-pannel"></div>
 
-		<div id="toolbar-pannel"></div>
+		<div id="loading" style="text-align: center;">
 
-		<div id="tabs-pannel">
-			<div id="tabs">
-				<ul>
-					<li><a href="#tab-plan" class="rfsm-tab" data-i18n="tabs.plan.name">Translate Me</a></li>
-					<li><a href="#tab-monitor" class="rfsm-tab" data-i18n="tabs.monitor.name">Translate Me</a></li>
-					<li><a href="#tab-run" class="rfsm-tab" data-i18n="tabs.run.name">Translate Me</a></li>
-					<li><a href="#tab-agents" class="rfsm-tab" data-i18n="tabs.agents.name">Translate Me</a></li>
-					<li><a href="#tab-about" class="rfsm-tab" data-i18n="tabs.about.name">Translate Me</a></li>
-				</ul>
-				<div id="tab-plan"></div>
-				<div id="tab-monitor"></div>
-				<div id="tab-run"></div>
-				<div id="tab-agents"></div>
-				<div id="tab-about"></div>
+			<style>
+			@keyframes spin {
+				from { transform: rotate(0deg); }
+				to { transform: rotate(360deg); }
+			}
+
+			.spinning {
+				animation: spin 3s linear infinite;
+			}
+			</style>
+
+			<img src="/webui/images/rfswarm-manager-1024.png" class="spinning" style="max-height: 30%;max-width: 30%;" />
+			<p>
+				Loading ....
+			</p>
+
+		</div>
+		<div id="app-ui" hidden>
+
+			<div id="menubar-pannel"></div>
+
+			<div id="toolbar-pannel"></div>
+
+			<div id="tabs-pannel">
+				<div id="tabs">
+					<ul>
+						<li><a href="#tab-plan" class="rfsm-tab" data-i18n="tabs.plan.name">Translate Me</a></li>
+						<li><a href="#tab-monitor" class="rfsm-tab" data-i18n="tabs.monitor.name">Translate Me</a></li>
+						<li><a href="#tab-run" class="rfsm-tab" data-i18n="tabs.run.name">Translate Me</a></li>
+						<li><a href="#tab-agents" class="rfsm-tab" data-i18n="tabs.agents.name">Translate Me</a></li>
+						<li><a href="#tab-about" class="rfsm-tab" data-i18n="tabs.about.name">Translate Me</a></li>
+					</ul>
+					<div id="tab-plan"></div>
+					<div id="tab-monitor"></div>
+					<div id="tab-run"></div>
+					<div id="tab-agents"></div>
+					<div id="tab-about"></div>
+				</div>
 			</div>
+
+
+
+			<div id="dialogues-pannel">
+
+				<div id="dialogue-scenario-settings"></div>
+				<div id="dialogue-schedule-start"></div>
+
+			</div>
+
 		</div>
-
-
-
-		<div id="dialogues-pannel">
-
-			<div id="dialogue-scenario-settings"></div>
-			<div id="dialogue-schedule-start"></div>
-
-		</div>
-
-
 
 	</body>
 </html>

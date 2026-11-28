@@ -1,3 +1,11 @@
+function finished_loading() {
+	// hide loading screen and show main UI 
+	$("#app-ui").removeAttr('hidden');
+	$('#loading').attr('hidden', true);
+	// planChart.resize();
+	// Recalculate dimensions for both planChart and all registered AppDataTables
+	$(window).trigger('resize');
+}
 
 
 (function() {
@@ -23,6 +31,7 @@
 })();
 
 $(function() {
+
     function initThemeSwitcher() {
         const $themeSwitcher = $('#theme-switcher');
         if (!$themeSwitcher.length) return;
@@ -59,6 +68,19 @@ $(function() {
     $(document).on('ajaxSuccess dialogopen', function() {
         initThemeSwitcher();
     });
+
+
+	// Read the saved tab number (defaults to 0 if nothing was saved yet)
+	var savedTab = parseInt(sessionStorage.getItem('rfswarm_active_main_tab'), 10) || 0;
+
+	// Initialize your main tabs
+	$("#tabs").tabs({
+		active: savedTab,
+		activate: function(event, ui) {
+			// Save the newly clicked tab number under that same label
+			sessionStorage.setItem('rfswarm_active_main_tab', ui.newTab.index());
+		}
+	});
 
 	// $( "input[title]" ).tooltip();
 

@@ -123,4 +123,7 @@ $(document).ready(function() {
 	updateTableData(agentsdata);
 	pollBackendForUpdates();
 
+	finished_loading();
+
+
 });

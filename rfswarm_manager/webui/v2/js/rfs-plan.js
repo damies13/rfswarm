@@ -480,9 +480,10 @@ $(document).ready(function() {
 
 
 
+	addPlanRow();
 
 	// Initial draw
 	updatePlanGraph();
-	addPlanRow();
+
 
 });
