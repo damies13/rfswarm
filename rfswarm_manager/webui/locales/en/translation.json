@@ -269,37 +269,46 @@
 			"name": "Settings For Test Row {{index}}",
 			"ok": "$t(dialogues.ok)",
 			"cancel": "$t(dialogues.cancel)",
-			"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
-			"namemodeopt": {
-				"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
-				"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
-				"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
-				"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
-				"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
-			},
-			"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
-			"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
-			"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
-			"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
-			"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
-			"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
-			"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
-			"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
-			"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
-			"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
-			"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
-			"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
-			"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
-			"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
-			"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
-			"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
-			"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
-			"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
-			"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
-			"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
-			"filter": "Agent Filter",
-			"filterreq": "Require",
-			"filterexc": "Exclude"
+			"tabs": {
+				"testsettings": {
+					"name": "Test Settings",
+					"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
+					"namemodeopt": {
+						"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
+						"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
+						"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
+					},
+					"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
+					"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
+					"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
+					"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
+					"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
+					"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
+					"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
+					"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
+					"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
+					"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
+					"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
+					"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
+					"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
+					"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
+					"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
+					"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
+					"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
+					"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
+					"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
+					"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)"
+				},
+				"agentfilter": {
+					"name": "Agent Filter",
+					"filter": "Agent Filter",
+					"filterreq": "Require",
+					"filterexc": "Exclude"
+
+				}
+			}
 		}
 	}
 }

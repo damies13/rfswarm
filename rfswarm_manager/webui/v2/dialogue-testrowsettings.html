@@ -1,0 +1,150 @@
+
+<html >
+	<head>
+
+		<link rel="stylesheet" href="css/dialogue-testrowsettings.css">
+
+		<script src="js/rfs-dialogue-testrowsettings.js" ></script>
+
+	 </head>
+	 <body >
+
+		<div id="dialogue-testrowsettings" data-i18n="[title]dialogues.testrowsettings.name" title="Test Row Settings">
+
+			<div id="testrowsettings-tabs">
+				<ul>
+					<li><a href="#testrowsettings-tab-testsettings" class="rfsm-tab" ><span  data-i18n="dialogues.testrowsettings.tabs.testsettings.name">Translate Me</a></li>
+					<li><a href="#testrowsettings-tab-agentfilter" class="rfsm-tab" ><span  data-i18n="dialogues.testrowsettings.tabs.agentfilter.name">Translate Me</a></li>
+				</ul>
+				<div id="testrowsettings-tab-testsettings">
+					<table>
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.namemode">namemode</td>
+							<td colspan="3">
+
+								<select id="tstrow-namemodeopt">
+									<option disabled="" hidden="true"></option>
+									<option value="default"  data-i18n="dialogues.testrowsettings.tabs.testsettings.namemodeopt.default">default</option>
+									<option value="doc"  data-i18n="dialogues.testrowsettings.tabs.testsettings.namemodeopt.doc">doc</option>
+									<option value="info"  data-i18n="dialogues.testrowsettings.tabs.testsettings.namemodeopt.info">info</option>
+									<option value="keyword"  data-i18n="dialogues.testrowsettings.tabs.testsettings.namemodeopt.keyword">keyword</option>
+									<option value="keyarg"  data-i18n="dialogues.testrowsettings.tabs.testsettings.namemodeopt.keyarg">keyarg</option>
+								</select>
+
+							</td>
+						</tr>
+
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.exclude">exclude</td>
+							<td colspan="3">
+								<input type="text" id="tstrow-exclude" class="wide textinput" placeholder="e.g. BuiltIn,String, OperatingSystem,perftest"  value="BuiltIn,String, OperatingSystem,perftest"/>
+							</td>
+						</tr>
+
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.options">options</td>
+							<td colspan="3">
+								<input type="text" id="tstrow-exclude" class="wide textinput" placeholder="e.g. --variable EXAMPLE:value"  value=""/>
+							</td>
+						</tr>
+
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.inctsttime">inctsttime</td>
+							<td colspan="3">
+								<label for="tstrow-inctsttime"></label>
+								<input type="checkbox" class="showcheck" name="inctsttime" id="tstrow-inctsttime">
+							</td>
+						</tr>
+
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.repeater">repeater</td>
+							<td colspan="3">
+								<label for="tstrow-repeater"></label>
+								<input type="checkbox" class="showcheck" name="repeater" id="tstrow-repeater">
+							</td>
+						</tr>
+
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.injsleep">injsleep</td>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.injsleepen">injsleepen</td>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.injsleepmin">injsleepmin</td>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.injsleepmax">injsleepmax</td>
+						</tr>
+						<tr>
+							<td></td>
+							<td>
+								<label for="tstrow-injsleepen"></label>
+								<input type="checkbox" class="showcheck" name="injsleepen" id="tstrow-injsleepen">
+							</td>
+							<td>
+								<input type="text" id="tstrow-injsleepmin" size="5" class="textinput" data-i18n-tooltip="dialogues.testrowsettings.tabs.testsettings.seconds" title="not translated" placeholder="e.g. 15"  value="15"/>
+							</td>
+							<td>
+								<input type="text" id="tstrow-injsleepmax" size="5" class="textinput" data-i18n-tooltip="dialogues.testrowsettings.tabs.testsettings.seconds" title="not translated" placeholder="e.g. 45"  value="45"/>
+							</td>
+						</tr>
+
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.excsleep">excsleep</td>
+							<td colspan="3">
+								<div id="tstrow-excsleep-controlgroup" class="controlgroup">
+									<label for="tstrow-excsleepdis" data-i18n="dialogues.testrowsettings.tabs.testsettings.excsleepdis">excsleepdis</label>
+									<input type="radio" name="excsleep" id="tstrow-excsleepdis" checked>
+									<label for="tstrow-excsleepinj" data-i18n="dialogues.testrowsettings.tabs.testsettings.excsleepinj">excsleepinj</label>
+									<input type="radio" name="excsleep" id="tstrow-excsleepinj">
+									<label for="tstrow-excsleepall" data-i18n="dialogues.testrowsettings.tabs.testsettings.excsleepall">excsleepall</label>
+									<input type="radio" name="excsleep" id="tstrow-excsleepall">
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.pacing">pacing</td>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.pacingtime">pacingtime</td>
+						</tr>
+						<tr>
+							<td></td>
+							<td>
+								<input type="text" id="tstrow-pacingtime" size="5" class="textinput" data-i18n-tooltip="dialogues.testrowsettings.tabs.testsettings.seconds" title="not translated" placeholder="e.g. 15"  value="0"/>
+							</td>
+							<td colspan="2">
+								<div id="tstrow-pacing-controlgroup" class="controlgroup">
+									<label for="tstrow-pacingstart" data-i18n="dialogues.testrowsettings.tabs.testsettings.pacingstart">pacingstart</label>
+									<input type="radio" name="pacing" id="tstrow-pacingstart" checked>
+									<label for="tstrow-pacingend" data-i18n="dialogues.testrowsettings.tabs.testsettings.pacingend">pacingend</label>
+									<input type="radio" name="pacing" id="tstrow-pacingend">
+								</div>
+							</td>
+						</tr>
+
+						<tr>
+							<td data-i18n="dialogues.testrowsettings.tabs.testsettings.dislogs">dislogs</td>
+							<td colspan="3">
+								<div id="tstrow-dislogs-controlgroup" class="controlgroup">
+									<label for="tstrow-dislogslog"  data-i18n="dialogues.testrowsettings.tabs.testsettings.dislogslog">dislogslog</label>
+									<input type="checkbox" name="dislogslog" id="tstrow-dislogslog">
+									<label for="tstrow-dislogsrep"  data-i18n="dialogues.testrowsettings.tabs.testsettings.dislogsrep">dislogsrep</label>
+									<input type="checkbox" name="dislogsrep" id="tstrow-dislogsrep">
+									<label for="tstrow-dislogsxml"  data-i18n="dialogues.testrowsettings.tabs.testsettings.dislogsxml">dislogsxml</label>
+									<input type="checkbox" name="dislogsxml" id="tstrow-dislogsxml">
+								</div>
+							</td>
+						</tr>
+
+					</table>
+				</div>
+				<div id="testrowsettings-tab-agentfilter">
+					<div class="divtable">
+						<div class="divrow">
+						</div>
+					</div>
+				</div>
+
+
+			<div class="dialog-buttons" >
+				<button type="button" id="btn-testrowsettings-ok" data-i18n="dialogues.testrowsettings.ok">OK</button>
+				<button type="button" id="btn-testrowsettings-cancel" data-i18n="dialogues.testrowsettings.cancel">Cancel</button>
+			</div>
+		</div>
+
+ 	</body>
+ </html>

@@ -58,7 +58,7 @@
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.namemode">namemode</td>
 							<td colspan="3">
 
-								<select id="namemodeopt">
+								<select id="tstdef-namemodeopt">
 									<option disabled="" hidden="true"></option>
 									<option value="default"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default">default</option>
 									<option value="doc"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc">doc</option>
@@ -73,30 +73,30 @@
 						<tr>
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.exclude">exclude</td>
 							<td colspan="3">
-								<input type="text" id="exclude" class="wide textinput" placeholder="e.g. BuiltIn,String, OperatingSystem,perftest"  value="BuiltIn,String, OperatingSystem,perftest"/>
+								<input type="text" id="tstdef-exclude" class="wide textinput" placeholder="e.g. BuiltIn,String, OperatingSystem,perftest"  value="BuiltIn,String, OperatingSystem,perftest"/>
 							</td>
 						</tr>
 
 						<tr>
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.options">options</td>
 							<td colspan="3">
-								<input type="text" id="exclude" class="wide textinput" placeholder="e.g. --variable EXAMPLE:value"  value=""/>
+								<input type="text" id="tstdef-exclude" class="wide textinput" placeholder="e.g. --variable EXAMPLE:value"  value=""/>
 							</td>
 						</tr>
 
 						<tr>
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.inctsttime">inctsttime</td>
 							<td colspan="3">
-								<label for="inctsttime"></label>
-								<input type="checkbox" class="showcheck" name="inctsttime" id="inctsttime">
+								<label for="tstdef-inctsttime"></label>
+								<input type="checkbox" class="showcheck" name="inctsttime" id="tstdef-inctsttime">
 							</td>
 						</tr>
 
 						<tr>
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.repeater">repeater</td>
 							<td colspan="3">
-								<label for="repeater"></label>
-								<input type="checkbox" class="showcheck" name="repeater" id="repeater">
+								<label for="tstdef-repeater"></label>
+								<input type="checkbox" class="showcheck" name="repeater" id="tstdef-repeater">
 							</td>
 						</tr>
 
@@ -109,14 +109,14 @@
 						<tr>
 							<td></td>
 							<td>
-								<label for="injsleepen"></label>
-								<input type="checkbox" class="showcheck" name="injsleepen" id="injsleepen">
+								<label for="tstdef-injsleepen"></label>
+								<input type="checkbox" class="showcheck" name="injsleepen" id="tstdef-injsleepen">
 							</td>
 							<td>
-								<input type="text" id="injsleepmin" size="5" class="textinput" data-i18n-tooltip="dialogues.scenariosettings.tabs.testdefaults.seconds" title="not translated" placeholder="e.g. 15"  value="15"/>
+								<input type="text" id="tstdef-injsleepmin" size="5" class="textinput" data-i18n-tooltip="dialogues.scenariosettings.tabs.testdefaults.seconds" title="not translated" placeholder="e.g. 15"  value="15"/>
 							</td>
 							<td>
-								<input type="text" id="injsleepmax" size="5" class="textinput" data-i18n-tooltip="dialogues.scenariosettings.tabs.testdefaults.seconds" title="not translated" placeholder="e.g. 45"  value="45"/>
+								<input type="text" id="tstdef-injsleepmax" size="5" class="textinput" data-i18n-tooltip="dialogues.scenariosettings.tabs.testdefaults.seconds" title="not translated" placeholder="e.g. 45"  value="45"/>
 							</td>
 						</tr>
 
@@ -126,13 +126,13 @@
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepinj">excsleepinj</td>
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepall">excsleepall</td> -->
 							<td colspan="3">
-								<div id="excsleep-controlgroup" class="controlgroup">
-									<label for="excsleepdis" data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepdis">excsleepdis</label>
-									<input type="radio" name="excsleep" id="excsleepdis" checked>
-									<label for="excsleepinj" data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepinj">excsleepinj</label>
-									<input type="radio" name="excsleep" id="excsleepinj">
-									<label for="excsleepall" data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepall">excsleepall</label>
-									<input type="radio" name="excsleep" id="excsleepall">
+								<div id="tstdef-excsleep-controlgroup" class="controlgroup">
+									<label for="tstdef-excsleepdis" data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepdis">excsleepdis</label>
+									<input type="radio" name="tstdef-excsleep" id="tstdef-excsleepdis" checked>
+									<label for="tstdef-excsleepinj" data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepinj">excsleepinj</label>
+									<input type="radio" name="tstdef-excsleep" id="tstdef-excsleepinj">
+									<label for="tstdef-excsleepall" data-i18n="dialogues.scenariosettings.tabs.testdefaults.excsleepall">excsleepall</label>
+									<input type="radio" name="tstdef-excsleep" id="tstdef-excsleepall">
 								</div>
 							</td>
 						</tr>
@@ -152,11 +152,11 @@
 								<input type="text" id="pacingtime" size="5" class="textinput" data-i18n-tooltip="dialogues.scenariosettings.tabs.testdefaults.seconds" title="not translated" placeholder="e.g. 15"  value="0"/>
 							</td>
 							<td colspan="2">
-								<div id="pacing-controlgroup" class="controlgroup">
-									<label for="pacingstart" data-i18n="dialogues.scenariosettings.tabs.testdefaults.pacingstart">pacingstart</label>
-									<input type="radio" name="pacing" id="pacingstart" checked>
-									<label for="pacingend" data-i18n="dialogues.scenariosettings.tabs.testdefaults.pacingend">pacingend</label>
-									<input type="radio" name="pacing" id="pacingend">
+								<div id="tstdef-pacing-controlgroup" class="controlgroup">
+									<label for="tstdef-pacingstart" data-i18n="dialogues.scenariosettings.tabs.testdefaults.pacingstart">pacingstart</label>
+									<input type="radio" name="tstdef-pacing" id="tstdef-pacingstart" checked>
+									<label for="tstdef-pacingend" data-i18n="dialogues.scenariosettings.tabs.testdefaults.pacingend">pacingend</label>
+									<input type="radio" name="tstdef-pacing" id="tstdef-pacingend">
 								</div>
 							</td>
 						</tr>
@@ -164,13 +164,13 @@
 						<tr>
 							<td data-i18n="dialogues.scenariosettings.tabs.testdefaults.dislogs">dislogs</td>
 							<td colspan="3">
-								<div id="dislogs-controlgroup" class="controlgroup">
-									<label for="dislogslog"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.dislogslog">dislogslog</label>
-									<input type="checkbox" name="dislogslog" id="dislogslog">
-									<label for="dislogsrep"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.dislogsrep">dislogsrep</label>
-									<input type="checkbox" name="dislogsrep" id="dislogsrep">
-									<label for="dislogsxml"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.dislogsxml">dislogsxml</label>
-									<input type="checkbox" name="dislogsxml" id="dislogsxml">
+								<div id="tstdef-dislogs-controlgroup" class="controlgroup">
+									<label for="tstdef-dislogslog"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.dislogslog">dislogslog</label>
+									<input type="checkbox" name="dislogslog" id="tstdef-dislogslog">
+									<label for="tstdef-dislogsrep"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.dislogsrep">dislogsrep</label>
+									<input type="checkbox" name="dislogsrep" id="tstdef-dislogsrep">
+									<label for="tstdef-dislogsxml"  data-i18n="dialogues.scenariosettings.tabs.testdefaults.dislogsxml">dislogsxml</label>
+									<input type="checkbox" name="dislogsxml" id="tstdef-dislogsxml">
 								</div>
 							</td>
 						</tr>

@@ -425,17 +425,56 @@ $(document).ready(function() {
 		});
 
 		$( "#tab-plan .plan-settings" ).button({ "icon": "ui-icon-rfs-settings", "showLabel": false });
-		$( "#tab-plan .plan-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false });
+		$( "#tab-plan .plan-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false }).off("click").on("click", duplicatePlanRow);
 		$( "#tab-plan .plan-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false }).off("click").on("click", handlePlanRemoveRow);
 
 		$( "#tab-plan .plan-test" ).selectmenu();
 		// $( "#tab-plan .plan-row" ).controlgroup();
+
+		$( "#tab-plan .plan-settings" ).button().off("click").on( "click", function() { $( "#dialogue-testrowsettings" ).dialog( "open" ); });
 
 		// update graph
 
 		updatePlanGraph();
 		$('.plan-row').localize();
 	}
+
+	function duplicatePlanRow() {
+		var $sourceRow = $(this).closest(".plan-row");
+
+		// 1. Capture all field values from the row being copied
+		var robotsVal   = $sourceRow.find(".plan-robots").val();
+		var delayVal    = $sourceRow.find(".plan-delay").val();
+		var rampupVal   = $sourceRow.find(".plan-rampup").val();
+		var runVal      = $sourceRow.find(".plan-run").val();
+		var fileVal     = $sourceRow.find(".plan-file").val();
+		var testVal     = $sourceRow.find(".plan-test").val();
+		var enabledAttr = $sourceRow.attr("data-enabled");
+
+		// Capture the <option> list too in case the source row loaded tests from a custom .robot file
+		var $sourceOptions = $sourceRow.find(".plan-test option").clone();
+
+		// 2. Create a fresh row with a new unique color and properly initialized jQuery UI widgets
+		addPlanRow();
+
+		// 3. Grab the newly appended row and apply the copied values
+		var $newRow = $("#plan-rows-container .plan-row").last();
+		$newRow.attr("data-enabled", enabledAttr);
+		$newRow.find(".plan-robots").spinner("value", robotsVal);
+		$newRow.find(".plan-delay").val(delayVal);
+		$newRow.find(".plan-rampup").val(rampupVal);
+		$newRow.find(".plan-run").val(runVal);
+		$newRow.find(".plan-file").val(fileVal);
+
+		// Restore options and selected test, then refresh jQuery UI's selectmenu widget
+		var $newSelect = $newRow.find(".plan-test");
+		$newSelect.empty().append($sourceOptions).val(testVal);
+		$newSelect.selectmenu("refresh");
+
+		// 4. Redraw the graph with the copied row's schedule
+		updatePlanGraph();
+	}
+
 
 	function handlePlanRemoveRow() {
 		// 'this' is the specific .remove-btn that was clicked

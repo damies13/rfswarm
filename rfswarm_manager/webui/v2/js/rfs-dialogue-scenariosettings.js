@@ -42,7 +42,7 @@ $(function() {
     });
 
 	// test defaults settings
-	$( "#dialogue-scenariosettings #namemodeopt" ).selectmenu();
+	$( "#dialogue-scenariosettings #tstdef-namemodeopt" ).selectmenu();
 	
 	$( ".controlgroup" ).controlgroup()
 
