@@ -33,7 +33,7 @@ import threading
 import time
 import urllib.parse
 from datetime import datetime
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+# from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import matplotlib  # required for matplot graphs
 import yaml
@@ -46,7 +46,7 @@ if True:  # noqa: E402
 from APIQHandeler import APIQHandeler
 from RFSwarmGUIhtml import RFSwarmGUIhtml
 # from RFSwarmV2API import RFSwarmV2API
-from RFSwarmAgentServer import AgentServer
+# from RFSwarmAgentServer import AgentServer
 
 from RFSwarmFastAPI import RFSwarmFastAPI
 

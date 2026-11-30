@@ -4,6 +4,9 @@
 # 		Manager
 #    Version 2.0.0
 #
+# 	this is the verserion 1.x api server this file should be removed in version 2.0.0 
+
+
 
 # 	Helpful links
 #
