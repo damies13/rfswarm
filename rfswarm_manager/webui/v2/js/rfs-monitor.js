@@ -71,13 +71,51 @@ $(document).ready(function() {
 		});
 
 		$( "#tab-monitor .monitor-settings" ).button({ "icon": "ui-icon-rfs-settings", "showLabel": false });
-		$( "#tab-monitor .monitor-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false });
+		$( "#tab-monitor .monitor-copy" ).button({ "icon": "ui-icon-rfs-copy", "showLabel": false }).off("click").on("click", duplicateMonitorRow);
 		$( "#tab-monitor .monitor-remove" ).button({ "icon": "ui-icon-rfs-delete", "showLabel": false }).off("click").on("click", handleMonitorRemoveRow);
 
 		$( "#tab-monitor .monitor-test" ).selectmenu();
 		// $( "#tab-monitor .monitor-row" ).controlgroup();
 
+		$( "#tab-monitor .monitor-settings" ).button().off("click").on( "click", function() { 
+			var $row = $(this).closest(".monitor-row");
+			var rowIndex = $.trim($row.find(".monitor-index").text());
+			var dialogTitle = i18next.t("dialogues.testrowsettings.namemon", { index: rowIndex });
+			$("#dialogue-testrowsettings").attr("index", rowIndex);
+			$("#dialogue-testrowsettings")
+				.data("targetRow", $row)
+				.dialog("option", "title", dialogTitle)
+				.dialog("open");
+		});
+
 		$('.monitor-row').localize();
+	}
+
+	function duplicateMonitorRow() {
+		var $sourceRow = $(this).closest(".monitor-row");
+
+		// 1. Capture all field values from the row being copied
+		var fileVal     = $sourceRow.find(".monitor-file").val();
+		var testVal     = $sourceRow.find(".monitor-test").val();
+		console.log("fileVal: " + fileVal + "	testVal: " + testVal);
+		var enabledAttr = $sourceRow.attr("data-enabled");
+
+		// Capture the <option> list too in case the source row loaded tests from a custom .robot file
+		var $sourceOptions = $sourceRow.find(".plan-test option").clone();
+
+		// 2. Create a fresh row with a new unique color and properly initialized jQuery UI widgets
+		addMonitorRow();
+
+		// 3. Grab the newly appended row and apply the copied values
+		var $newRow = $("#monitor-rows-container .monitor-row").last();
+		$newRow.attr("data-enabled", enabledAttr);
+		$newRow.find(".monitor-file").val(fileVal);
+
+		// Restore options and selected test, then refresh jQuery UI's selectmenu widget
+		var $newSelect = $newRow.find(".monitor-test");
+		// $newSelect.empty().append($sourceOptions).val(testVal);
+		$newSelect.val(testVal).selectmenu("refresh");
+
 	}
 
 	function handleMonitorRemoveRow() {
@@ -104,9 +142,7 @@ $(document).ready(function() {
 	$( "#tab-monitor #monitor-add" ).button({ "icon": "ui-icon-rfs-add", "showLabel": false });
 	$( "#tab-monitor #monitor-add" ).on("click", addMonitorRow);
 
-	$("#monitor-rows-container").on("selectmenuchange", ".monitor-test", function(event, ui) {
-		updateMonitorGraph();
-	});
+	$("#monitor-rows-container").on("selectmenuchange", ".monitor-test", function(event, ui) { });
 
 
 

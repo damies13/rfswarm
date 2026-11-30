@@ -431,7 +431,16 @@ $(document).ready(function() {
 		$( "#tab-plan .plan-test" ).selectmenu();
 		// $( "#tab-plan .plan-row" ).controlgroup();
 
-		$( "#tab-plan .plan-settings" ).button().off("click").on( "click", function() { $( "#dialogue-testrowsettings" ).dialog( "open" ); });
+		$( "#tab-plan .plan-settings" ).button().off("click").on( "click", function() { 
+			var $row = $(this).closest(".plan-row");
+			var rowIndex = $.trim($row.find(".plan-index").text());
+			var dialogTitle = i18next.t("dialogues.testrowsettings.name", { index: rowIndex });
+			$("#dialogue-testrowsettings").attr("index", rowIndex);
+			$("#dialogue-testrowsettings")
+				.data("targetRow", $row)
+				.dialog("option", "title", dialogTitle)
+				.dialog("open");
+		});
 
 		// update graph
 
