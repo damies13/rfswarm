@@ -20,7 +20,7 @@ class IconManager:
 		namelst = appname.split()
 		debug.debugmsg(6, "namelst:", namelst)
 		projname = "-".join(namelst).lower()
-		version = "dev"
+		version = "2.0.0"
 		try:
 			pipdata = importlib.metadata.distribution(projname)
 			version = pipdata.version
