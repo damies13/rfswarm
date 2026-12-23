@@ -25,37 +25,41 @@
 		"uk-UA": "烏克蘭文",
 		"vi": "越南文",
 		"zh-CH": "簡體中文",
-		"zh-TW": "中國傳統"
+		"zh-TW": "繁體中文"
+	},
+	"rfswarm": {
+		"name": "RFSwarm",
+		"app": "管理器"
 	},
 	"menu": {
 		"file": {
 			"file": "檔案",
-			"new": "新增情境",
+			"new": "新情境",
 			"open": "開啟情境",
 			"save": "儲存",
 			"saveas": "另存新檔",
 			"close": "關閉情境",
 			"settings": "設定",
 			"exit": "結束",
-			"exportcsv": "匯出為 CSV"
+			"exportcsv": "匯出至 CSV"
 		},
 		"run": {
 			"run": "執行",
-			"start": "開始情境",
+			"start": "啟動情境",
 			"stop": "停止情境",
-			"abort": "中止情境",
-			"schedule": "排程開始"
+			"abort": "終止情境",
+			"schedule": "排程啟動"
 		},
 		"graphs": {
 			"graphs": "圖表",
-			"new": "新增圖表",
+			"new": "新圖表",
 			"examples": "範例",
 			"recent": "最近使用",
 			"scenario": "情境"
 		},
 		"tables": {
 			"tables": "表格",
-			"new": "新增表格",
+			"new": "新表格",
 			"examples": "範例",
 			"recent": "最近使用",
 			"scenario": "情境"
@@ -66,19 +70,90 @@
 			"about": "關於 RFSwarm"
 		}
 	},
+	"toolbar": {
+		"starttime": "開始時間",
+		"elapstime": "已耗用時間",
+		"finishtime": "完成時間",
+		"endtime": "結束時間",
+		"Uploadstatus": {
+			"name": "上傳狀態",
+			"wait": "等待測試",
+			"inprog": "進行中",
+			"compl": "已完成"
+		},
+		"info": {
+			"monitors": "監視器",
+			"robots": "機器人",
+			"run": "執行中",
+			"assgn": "已指派",
+			"monassgn": "已指派的監視器",
+			"monrun": "執行中的監視器",
+			"robotassgn": "已指派的機器人",
+			"robotrun": "執行中的機器人"
+		}
+	},
 	"tabs": {
 		"plan": {
-			"plan": "計劃"
+			"name": "計畫",
+			"index": "索引",
+			"robots": "機器人",
+			"delay": "延遲",
+			"rampup": "漸增",
+			"run": "執行",
+			"file": "機器人檔案",
+			"browse": "瀏覽機器人檔案",
+			"test": "測試案例 / 任務",
+			"add": "新增資料列",
+			"settings": "資料列設定",
+			"copy": "複製資料列",
+			"remove": "移除資料列"
 		},
 		"monitor": {
-			"monitor": "監控"
+			"name": "監控",
+			"before": "測試前監控時間",
+			"after": "測試後監控時間",
+			"index": "$t(tabs.plan.index)",
+			"file": "$t(tabs.plan.file)",
+			"browse": "$t(tabs.plan.browse)",
+			"test": "$t(tabs.plan.test)",
+			"settings": "$t(tabs.plan.settings)",
+			"copy": "$t(tabs.plan.copy)",
+			"add": "$t(tabs.plan.add)",
+			"remove": "$t(tabs.plan.remove)"
 		},
 		"run": {
-			"run": "執行"
+			"name": "執行",
+			"resname": "結果名稱",
+			"index": "索引",
+			"iter": "迭代",
+			"seqce": "序列",
+			"result": "結果",
+			"count": "計數",
+			"min": "最小值",
+			"avg": "平均值",
+			"max": "最大值",
+			"stddev": "標準差",
+			"pass": "通過",
+			"fail": "失敗",
+			"other": "其他",
+			"percentile": "{{percentile}}%",
+			"timestart": "開始時間",
+			"timeelapsed": "已過時間",
+			"timeend": "結束時間",
+			"robots": "機器人",
+			"monitor": "監控器"
 		},
 		"agents": {
-			"agents": "代理程式",
+			"name": "代理程式",
 			"status": "狀態",
+			"statuses": {
+				"ready": "就緒",
+				"running": "執行中",
+				"stopping": "正在停止",
+				"warning": "警告",
+				"critical": "嚴重",
+				"uploading": "正在上傳"
+			},
 			"agent": "代理程式",
 			"lastseen": "上次連線時間",
 			"robots": "機器人",
@@ -93,25 +168,150 @@
 			"libraries": "程式庫"
 		},
 		"about": {
-			"about": "關於"
+			"name": "關於",
+			"appname": "$t(rfswarm.name) $t(rfswarm.app)",
+			"namedesc": "Robot Framework Swarm",
+			"ver": "版本",
+			"blurb": "Swarm 是機器人的集合名詞，就像 Flock 代表鳥群、Herd 代表牛群一樣，因此為使用 Robot Framework 的效能測試工具取名為 swarm 非常合理，亦即 $t(rfswarm.name)",
+			"gethelp": "取得說明",
+			"doc": "$t(rfswarm.name) 文件",
+			"discord": "Discord",
+			"slack": "Slack",
+			"issues": "問題 / 已知錯誤",
+			"features": "功能要求",
+			"donate": "贊助",
+			"github": "Github",
+			"paypal": "PayPal",
+			"sponsors": "贊助商"
 		}
 	},
 	"dialogues": {
+		"ok": "儲存",
+		"cancel": "取消",
+		"enabled": "已啟用",
 		"scenariosettings": {
+			"name": "情境設定",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"tabs": {
 				"scenario": {
-					"name": "情境"
+					"name": "情境",
+					"uploadlogs": "上傳記錄",
+					"logsopt": {
+						"imidiate": "立即",
+						"error": "僅發生錯誤時",
+						"deferred": "全部延遲"
+					},
+					"unique": "依...不重複",
+					"index": "索引",
+					"itern": "迭代",
+					"sqnce": "序列",
+					"percentile": "百分位"
 				},
 				"testdefaults": {
-					"name": "測試預設值"
+					"name": "測試預設值",
+					"namemode": "結果名稱模式",
+					"namemodeopt": {
+						"default": "預設",
+						"doc": "文件",
+						"info": "資訊",
+						"keyword": "關鍵字",
+						"keyarg": "關鍵字與參數"
+					},
+					"exclude": "排除程式庫",
+					"options": "Robot 命令列選項",
+					"inctsttime": "包含測試時間",
+					"repeater": "測試重複器",
+					"injsleep": "注入暫停",
+					"injsleepen": "$t(dialogues.enabled)",
+					"injsleepmin": "最小值",
+					"injsleepmax": "最大值",
+					"excsleep": "排除暫停",
+					"excsleepdis": "已停用",
+					"excsleepinj": "已注入",
+					"excsleepall": "全部",
+					"pacing": "套用節奏",
+					"pacingtime": "時間",
+					"pacingstart": "從開始",
+					"pacingend": "從結束",
+					"dislogs": "停用記錄檔",
+					"dislogslog": "log.html",
+					"dislogsrep": "report.html",
+					"dislogsxml": "output.xml",
+					"seconds": "秒"
 				},
 				"manager": {
-					"name": "管理器"
+					"name": "管理器",
+					"bindip": "綁定 IP 位址",
+					"bindport": "綁定連接埠號碼",
+					"resultsloc": "結果位置"
 				},
 				"localbrowser": {
 					"name": "本機瀏覽器",
 					"language": "語言",
-					"thememode": "色彩佈景主題"
+					"thememode": "色彩佈景主題",
+					"themeauto": "自動",
+					"themelight": "淺色",
+					"themedark": "深色"
+				}
+			}
+		},
+		"schedulestart": {
+			"name": "排程開始",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"disabled": "已停用",
+			"enabled": "已啟用",
+			"time": "排程時間",
+			"date": "排程日期"
+		},
+		"testrowsettings": {
+			"name": "測試列 {{index}} 的設定",
+			"namemon": "監視器資料列 {{index}} 的設定",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"tabs": {
+				"testsettings": {
+					"name": "測試設定",
+					"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
+					"namemodeopt": {
+						"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
+						"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
+						"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
+					},
+					"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
+					"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
+					"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
+					"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
+					"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
+					"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
+					"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
+					"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
+					"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
+					"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
+					"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
+					"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
+					"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
+					"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
+					"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
+					"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
+					"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
+					"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
+					"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
+					"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
+					"seconds": "$t(dialogues.scenariosettings.tabs.testdefaults.seconds)"
+				},
+				"agentfilter": {
+					"name": "代理篩選器",
+					"add": "新增篩選器",
+					"remove": "移除篩選器",
+					"rule": "模式",
+					"option": "約束",
+					"filter": "代理篩選器",
+					"filterreq": "要求",
+					"filterexc": "排除"
 				}
 			}
 		}

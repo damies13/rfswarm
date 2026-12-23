@@ -2,7 +2,7 @@
 	"language": {
 		"ar": "Arabe",
 		"bg": "Bulgare",
-		"bs": "Bosniaque",
+		"bs": "Bosnien",
 		"cs": "Tchèque",
 		"de": "Allemand",
 		"es": "Espagnol",
@@ -27,6 +27,10 @@
 		"zh-CH": "Chinois simplifié",
 		"zh-TW": "Chinois traditionnel"
 	},
+	"rfswarm": {
+		"name": "RFSwarm",
+		"app": "Gestionnaire"
+	},
 	"menu": {
 		"file": {
 			"file": "Fichier",
@@ -37,7 +41,7 @@
 			"close": "Fermer le scénario",
 			"settings": "Paramètres",
 			"exit": "Quitter",
-			"exportcsv": "Exporter au format CSV"
+			"exportcsv": "Exporter vers CSV"
 		},
 		"run": {
 			"run": "Exécuter",
@@ -62,56 +66,252 @@
 		},
 		"help": {
 			"help": "Aide",
-			"userguide": "Guide de l'utilisateur RFSwarm",
-			"about": "À propos de RFSwarm"
+			"userguide": "Documentation de $t(rfswarm.name)",
+			"about": "À propos de $t(rfswarm.name)"
+		}
+	},
+	"toolbar": {
+		"starttime": "Heure de début",
+		"elapstime": "Temps écoulé",
+		"finishtime": "Heure de fin",
+		"endtime": "Heure de fin",
+		"Uploadstatus": {
+			"name": "État de l'envoi",
+			"wait": "Test en attente",
+			"inprog": "En cours",
+			"compl": "Terminé"
+		},
+		"info": {
+			"monitors": "Moniteurs",
+			"robots": "Robots",
+			"run": "En cours d'exécution",
+			"assgn": "Assignés",
+			"monassgn": "Moniteurs assignés",
+			"monrun": "Moniteurs en cours d'exécution",
+			"robotassgn": "Robots assignés",
+			"robotrun": "Robots en cours d'exécution"
 		}
 	},
 	"tabs": {
 		"plan": {
-			"plan": "Plan"
+			"name": "Plan",
+			"index": "Index",
+			"robots": "Robots",
+			"delay": "Délai",
+			"rampup": "Montée en charge",
+			"run": "Durée",
+			"file": "Fichier robot",
+			"browse": "Parcourir le fichier robot",
+			"test": "Cas de test / tâche",
+			"add": "Ajouter une ligne",
+			"settings": "Paramètres de la ligne",
+			"copy": "Dupliquer la ligne",
+			"remove": "Supprimer la ligne"
 		},
 		"monitor": {
-			"monitor": "Surveiller"
+			"name": "Surveillance",
+			"before": "Temps de surveillance avant test",
+			"after": "Temps de surveillance après test",
+			"index": "$t(tabs.plan.index)",
+			"file": "$t(tabs.plan.file)",
+			"browse": "$t(tabs.plan.browse)",
+			"test": "$t(tabs.plan.test)",
+			"settings": "$t(tabs.plan.settings)",
+			"copy": "$t(tabs.plan.copy)",
+			"add": "$t(tabs.plan.add)",
+			"remove": "$t(tabs.plan.remove)"
 		},
 		"run": {
-			"run": "Exécuter"
+			"name": "Exécution",
+			"resname": "Nom du résultat",
+			"index": "Index",
+			"iter": "Itération",
+			"seqce": "Séquence",
+			"result": "Résultat",
+			"count": "Nombre",
+			"min": "Minimum",
+			"avg": "Moyenne",
+			"max": "Maximum",
+			"stddev": "Écart-type",
+			"pass": "Succès",
+			"fail": "Échec",
+			"other": "Autre",
+			"percentile": "{{percentile}}%",
+			"timestart": "Heure de début",
+			"timeelapsed": "Temps écoulé",
+			"timeend": "Heure de fin",
+			"robots": "Robots",
+			"monitor": "Moniteurs"
 		},
 		"agents": {
-			"agents": "Agents",
+			"name": "Agents",
 			"status": "État",
+			"statuses": {
+				"ready": "Prêt",
+				"running": "En cours d'exécution",
+				"stopping": "Arrêt en cours",
+				"warning": "Avertissement",
+				"critical": "Critique",
+				"uploading": "Envoi en cours"
+			},
 			"agent": "Agent",
 			"lastseen": "Dernière connexion",
 			"robots": "Robots",
 			"robotsassigned": "Assignés",
 			"monitor": "Moniteur",
 			"monitorassigned": "Moniteurs assignés",
-			"load": "charge",
-			"percentilecpu": "CPU %",
-			"percentilememory": "MEM %",
-			"percentilenetwork": "RÉSEAU %",
+			"load": "Charge",
+			"percentilecpu": "% CPU",
+			"percentilememory": "% Mém",
+			"percentilenetwork": "% Réseau",
 			"version": "Version",
 			"libraries": "Bibliothèques"
 		},
 		"about": {
-			"about": "À propos"
+			"name": "À propos",
+			"appname": "$t(rfswarm.name) $t(rfswarm.app)",
+			"namedesc": "Robot Framework Swarm",
+			"ver": "Version",
+			"blurb": "« Swarm » est le nom collectif des robots, tout comme une volée pour les oiseaux ou un troupeau pour le bétail. Il était donc logique d'utiliser « swarm » pour un outil de test de performance utilisant Robot Framework, d'où $t(rfswarm.name)",
+			"gethelp": "Obtenir de l'aide",
+			"doc": "Documentation de $t(rfswarm.name)",
+			"discord": "Discord",
+			"slack": "Slack",
+			"issues": "Problèmes / Bugs connus",
+			"features": "Demandes de fonctionnalités",
+			"donate": "Faire un don",
+			"github": "GitHub",
+			"paypal": "PayPal",
+			"sponsors": "Sponsors"
 		}
 	},
 	"dialogues": {
+		"ok": "Enregistrer",
+		"cancel": "Annuler",
+		"enabled": "Activé",
 		"scenariosettings": {
+			"name": "Paramètres du scénario",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"tabs": {
 				"scenario": {
-					"name": "Scénario"
+					"name": "Scénario",
+					"uploadlogs": "Téléverser les journaux",
+					"logsopt": {
+						"imidiate": "Immédiat",
+						"error": "En cas d'erreur uniquement",
+						"deferred": "Tout différé"
+					},
+					"unique": "Unicité par",
+					"index": "Index",
+					"itern": "Itération",
+					"sqnce": "Séquence",
+					"percentile": "Percentile"
 				},
 				"testdefaults": {
-					"name": "Paramètres par défaut du test"
+					"name": "Valeurs par défaut du test",
+					"namemode": "Mode de Nommage des Résultats",
+					"namemodeopt": {
+						"default": "Par Défaut",
+						"doc": "Documentation",
+						"info": "Information",
+						"keyword": "Mot-Clé",
+						"keyarg": "Mot-Clé et Arguments"
+					},
+					"exclude": "Exclure les Bibliothèques",
+					"options": "Options de Ligne de Commande Robot",
+					"inctsttime": "Inclure la Durée du Test",
+					"repeater": "Répétiteur de Test",
+					"injsleep": "Injecter un Délai",
+					"injsleepen": "$t(dialogues.enabled)",
+					"injsleepmin": "Minimum",
+					"injsleepmax": "Maximum",
+					"excsleep": "Exclure les Délais",
+					"excsleepdis": "Désactivé",
+					"excsleepinj": "Injecté",
+					"excsleepall": "Tout",
+					"pacing": "Appliquer le Rythme",
+					"pacingtime": "Temps",
+					"pacingstart": "Depuis le Début",
+					"pacingend": "Depuis la Fin",
+					"dislogs": "Désactiver les Journaux",
+					"dislogslog": "log.html",
+					"dislogsrep": "report.html",
+					"dislogsxml": "output.xml",
+					"seconds": "Secondes"
 				},
 				"manager": {
-					"name": "Gestionnaire"
+					"name": "Gestionnaire",
+					"bindip": "Lier l'adresse IP",
+					"bindport": "Lier le numéro de port",
+					"resultsloc": "Emplacement des résultats"
 				},
 				"localbrowser": {
 					"name": "Navigateur local",
 					"language": "Langue",
-					"thememode": "Thème de couleur"
+					"thememode": "Thème de couleur",
+					"themeauto": "Auto",
+					"themelight": "Clair",
+					"themedark": "Sombre"
+				}
+			}
+		},
+		"schedulestart": {
+			"name": "Planifier le démarrage",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"disabled": "Désactivé",
+			"enabled": "Activé",
+			"time": "Heure planifiée",
+			"date": "Date planifiée"
+		},
+		"testrowsettings": {
+			"name": "Paramètres pour la ligne de test {{index}}",
+			"namemon": "Paramètres de la ligne de monitoring {{index}}",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"tabs": {
+				"testsettings": {
+					"name": "Paramètres de test",
+					"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
+					"namemodeopt": {
+						"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
+						"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
+						"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
+					},
+					"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
+					"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
+					"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
+					"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
+					"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
+					"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
+					"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
+					"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
+					"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
+					"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
+					"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
+					"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
+					"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
+					"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
+					"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
+					"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
+					"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
+					"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
+					"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
+					"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
+					"seconds": "$t(dialogues.scenariosettings.tabs.testdefaults.seconds)"
+				},
+				"agentfilter": {
+					"name": "Filtre d'agent",
+					"add": "Ajouter un filtre",
+					"remove": "Supprimer le filtre",
+					"rule": "Mode",
+					"option": "Contrainte",
+					"filter": "Filtre d'agent",
+					"filterreq": "Exiger",
+					"filterexc": "Exclure"
 				}
 			}
 		}

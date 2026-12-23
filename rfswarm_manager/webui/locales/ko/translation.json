@@ -48,7 +48,7 @@
 			"start": "시나리오 시작",
 			"stop": "시나리오 중지",
 			"abort": "시나리오 중단",
-			"schedule": "시작 예약"
+			"schedule": "예약 시작"
 		},
 		"graphs": {
 			"graphs": "그래프",
@@ -66,20 +66,20 @@
 		},
 		"help": {
 			"help": "도움말",
-			"userguide": "RFSwarm 사용자 가이드",
-			"about": "RFSwarm 정보"
+			"userguide": "$t(rfswarm.name) 설명서",
+			"about": "$t(rfswarm.name) 정보"
 		}
 	},
 	"toolbar": {
 		"starttime": "시작 시간",
 		"elapstime": "경과 시간",
-		"finishtime": "종료 시간",
-		"endtime": "완료 시간",
+		"finishtime": "완료 시간",
+		"endtime": "종료 시간",
 		"Uploadstatus": {
 			"name": "업로드 상태",
 			"wait": "테스트 대기 중",
-			"inprog": "업로드 중",
-			"compl": "완료됨"
+			"inprog": "진행 중",
+			"compl": "완료"
 		},
 		"info": {
 			"monitors": "모니터",
@@ -98,15 +98,15 @@
 			"index": "색인",
 			"robots": "로봇",
 			"delay": "지연",
-			"rampup": "램프업",
+			"rampup": "시작 가속",
 			"run": "실행",
 			"file": "로봇 파일",
 			"browse": "로봇 파일 찾아보기",
 			"test": "테스트 케이스 / 작업",
-			"settings": "설정",
-			"copy": "복사",
-			"add": "추가",
-			"remove": "제거"
+			"add": "행 추가",
+			"settings": "행 설정",
+			"copy": "행 복제",
+			"remove": "행 제거"
 		},
 		"monitor": {
 			"name": "모니터",
@@ -151,7 +151,7 @@
 				"running": "실행 중",
 				"stopping": "중지 중",
 				"warning": "경고",
-				"critical": "심각",
+				"critical": "위험",
 				"uploading": "업로드 중"
 			},
 			"agent": "에이전트",
@@ -162,33 +162,33 @@
 			"monitorassigned": "모니터 할당됨",
 			"load": "부하",
 			"percentilecpu": "CPU %",
-			"percentilememory": "MEM %",
-			"percentilenetwork": "NET %",
+			"percentilememory": "메모리 %",
+			"percentilenetwork": "네트워크 %",
 			"version": "버전",
 			"libraries": "라이브러리"
 		},
 		"about": {
 			"name": "정보",
 			"appname": "$t(rfswarm.name) $t(rfswarm.app)",
-			"namedesc": "Robot Framework Swarm",
+			"namedesc": "로봇 프레임워크 스웜",
 			"ver": "버전",
-			"blurb": "Swarm은 로봇을 뜻하는 집합 명사로, 새 떼를 뜻하는 Flock이나 소 떼를 뜻하는 Herd와 같습니다. Robot Framework를 사용하는 성능 테스트 도구에 swarm이라는 이름을 사용하는 것이 자연스러우며, 이것이 $t(rfswarm.name)이 된 이유입니다",
+			"blurb": "Swarm은 새 떼를 Flock, 소 떼를 Herd라고 하듯 로봇의 집합 명사입니다. 로봇 프레임워크를 사용하는 성능 테스트 도구에 swarm이라는 이름을 사용하는 것이 타당하므로 $t(rfswarm.name)",
 			"gethelp": "도움말 보기",
 			"doc": "$t(rfswarm.name) 문서",
-			"discord": "Discord",
-			"slack": "Slack",
+			"discord": "디스코드",
+			"slack": "슬랙",
 			"issues": "이슈 / 알려진 버그",
 			"features": "기능 요청",
 			"donate": "후원하기",
-			"github": "GitHub",
-			"paypal": "PayPal",
-			"sponsors": "스폰서"
+			"github": "깃허브",
+			"paypal": "페이팔",
+			"sponsors": "후원자"
 		}
 	},
 	"dialogues": {
 		"ok": "저장",
 		"cancel": "취소",
-		"enabled": "활성화됨",
+		"enabled": "사용함",
 		"scenariosettings": {
 			"name": "시나리오 설정",
 			"ok": "$t(dialogues.ok)",
@@ -199,13 +199,13 @@
 					"uploadlogs": "로그 업로드",
 					"logsopt": {
 						"imidiate": "즉시",
-						"error": "오류 발생 시에만",
+						"error": "오류 시에만",
 						"deferred": "모두 지연됨"
 					},
-					"unique": "고유 기준",
-					"index": "색인",
+					"unique": "기준",
+					"index": "인덱스",
 					"itern": "반복",
-					"sqnce": "순서",
+					"sqnce": "시퀀스",
 					"percentile": "백분위수"
 				},
 				"testdefaults": {
@@ -219,28 +219,29 @@
 						"keyarg": "키워드 및 인수"
 					},
 					"exclude": "라이브러리 제외",
-					"options": "Robot 명령줄 옵션",
+					"options": "로봇 명령줄 옵션",
 					"inctsttime": "테스트 시간 포함",
-					"repeater": "테스트 반복기",
+					"repeater": "테스트 리피터",
 					"injsleep": "대기 시간 삽입",
 					"injsleepen": "$t(dialogues.enabled)",
 					"injsleepmin": "최소",
 					"injsleepmax": "최대",
 					"excsleep": "대기 시간 제외",
 					"excsleepdis": "사용 안 함",
-					"excsleepinj": "주입된 항목만",
-					"excsleepall": "모두",
+					"excsleepinj": "삽입된 대기 시간만 제외",
+					"excsleepall": "모든 대기 시간 제외",
 					"pacing": "페이싱 적용",
 					"pacingtime": "시간",
-					"pacingstart": "시작 시점부터",
-					"pacingend": "종료 시점부터",
+					"pacingstart": "시작부터",
+					"pacingend": "끝부터",
 					"dislogs": "로그 비활성화",
 					"dislogslog": "log.html",
 					"dislogsrep": "report.html",
-					"dislogsxml": "output.xml"
+					"dislogsxml": "output.xml",
+					"seconds": "초"
 				},
 				"manager": {
-					"name": "관리자",
+					"name": "매니저",
 					"bindip": "IP 주소 바인딩",
 					"bindport": "포트 번호 바인딩",
 					"resultsloc": "결과 저장 위치"
@@ -256,49 +257,63 @@
 			}
 		},
 		"schedulestart": {
-			"name": "시작 예약",
+			"name": "예약 시작",
 			"ok": "$t(dialogues.ok)",
 			"cancel": "$t(dialogues.cancel)",
-			"disabled": "사용 안 함",
-			"enabled": "사용",
-			"time": "예약 시간",
-			"date": "예약 날짜"
+			"disabled": "비활성화됨",
+			"enabled": "활성화됨",
+			"time": "예약된 시간",
+			"date": "예약된 날짜"
 		},
 		"testrowsettings": {
 			"name": "테스트 행 {{index}} 설정",
+			"namemon": "모니터 행 {{index}} 설정",
 			"ok": "$t(dialogues.ok)",
 			"cancel": "$t(dialogues.cancel)",
-			"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
-			"namemodeopt": {
-				"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
-				"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
-				"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
-				"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
-				"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
-			},
-			"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
-			"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
-			"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
-			"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
-			"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
-			"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
-			"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
-			"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
-			"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
-			"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
-			"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
-			"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
-			"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
-			"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
-			"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
-			"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
-			"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
-			"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
-			"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
-			"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
-			"filter": "에이전트 필터",
-			"filterreq": "필수 포함",
-			"filterexc": "제외"
+			"tabs": {
+				"testsettings": {
+					"name": "테스트 설정",
+					"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
+					"namemodeopt": {
+						"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
+						"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
+						"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
+					},
+					"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
+					"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
+					"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
+					"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
+					"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
+					"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
+					"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
+					"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
+					"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
+					"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
+					"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
+					"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
+					"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
+					"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
+					"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
+					"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
+					"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
+					"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
+					"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
+					"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
+					"seconds": "$t(dialogues.scenariosettings.tabs.testdefaults.seconds)"
+				},
+				"agentfilter": {
+					"name": "에이전트 필터",
+					"add": "필터 추가",
+					"remove": "필터 제거",
+					"rule": "모드",
+					"option": "제약 조건",
+					"filter": "에이전트 필터",
+					"filterreq": "필수",
+					"filterexc": "제외"
+				}
+			}
 		}
 	}
 }

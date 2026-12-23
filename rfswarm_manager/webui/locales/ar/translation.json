@@ -39,7 +39,7 @@
 			"save": "حفظ",
 			"saveas": "حفظ باسم",
 			"close": "إغلاق السيناريو",
-			"settings": "الإعدادات",
+			"settings": "إعدادات",
 			"exit": "خروج",
 			"exportcsv": "تصدير إلى CSV"
 		},
@@ -55,39 +55,61 @@
 			"new": "رسم بياني جديد",
 			"examples": "أمثلة",
 			"recent": "الأخيرة",
-			"scenario": "السيناريو"
+			"scenario": "سيناريو"
 		},
 		"tables": {
 			"tables": "جداول",
 			"new": "جدول جديد",
 			"examples": "أمثلة",
 			"recent": "الأخيرة",
-			"scenario": "السيناريو"
+			"scenario": "سيناريو"
 		},
 		"help": {
 			"help": "مساعدة",
-			"userguide": "دليل مستخدم RFSwarm",
-			"about": "حول RFSwarm"
+			"userguide": "توثيق $t(rfswarm.name)",
+			"about": "حول $t(rfswarm.name)"
+		}
+	},
+	"toolbar": {
+		"starttime": "وقت البدء",
+		"elapstime": "الوقت المنقضي",
+		"finishtime": "وقت الانتهاء",
+		"endtime": "وقت النهاية",
+		"Uploadstatus": {
+			"name": "حالة الرفع",
+			"wait": "انتظار الاختبار",
+			"inprog": "قيد التنفيذ",
+			"compl": "مكتمل"
+		},
+		"info": {
+			"monitors": "مراقبات",
+			"robots": "روبوتات",
+			"run": "قيد التشغيل",
+			"assgn": "مُخصَّص",
+			"monassgn": "مراقبات مُخصَّصة",
+			"monrun": "مراقبات قيد التشغيل",
+			"robotassgn": "روبوتات مُخصَّصة",
+			"robotrun": "روبوتات قيد التشغيل"
 		}
 	},
 	"tabs": {
 		"plan": {
 			"name": "الخطة",
-			"index": "الفهرس",
+			"index": "فهرس",
 			"robots": "روبوتات",
-			"delay": "التأخير",
-			"rampup": "التدرج",
-			"run": "التشغيل",
+			"delay": "تأخير",
+			"rampup": "فترة التدرج",
+			"run": "مدة التشغيل",
 			"file": "ملف الروبوت",
-			"browse": "استعراض ملف الروبوت",
+			"browse": "تصفح ملف الروبوت",
 			"test": "حالة الاختبار / المهمة",
-			"settings": "الإعدادات",
-			"copy": "نسخ",
-			"add": "إضافة",
-			"remove": "إزالة"
+			"add": "إضافة صف",
+			"settings": "إعدادات الصف",
+			"copy": "تكرار الصف",
+			"remove": "إزالة الصف"
 		},
 		"monitor": {
-			"name": "المراقبة",
+			"name": "مراقبة",
 			"before": "وقت المراقبة قبل الاختبار",
 			"after": "وقت المراقبة بعد الاختبار",
 			"index": "$t(tabs.plan.index)",
@@ -102,12 +124,15 @@
 		"run": {
 			"name": "تشغيل",
 			"resname": "اسم النتيجة",
+			"index": "فهرس",
+			"iter": "تكرار",
+			"seqce": "تسلسل",
 			"result": "النتيجة",
 			"count": "العدد",
 			"min": "الحد الأدنى",
 			"avg": "المتوسط",
 			"max": "الحد الأقصى",
-			"stddev": "انحراف معياري",
+			"stddev": "الانحراف المعياري",
 			"pass": "نجاح",
 			"fail": "فشل",
 			"other": "أخرى",
@@ -116,17 +141,25 @@
 			"timeelapsed": "الوقت المنقضي",
 			"timeend": "وقت الانتهاء",
 			"robots": "الروبوتات",
-			"monitor": "أجهزة المراقبة"
+			"monitor": "المراقبون"
 		},
 		"agents": {
 			"name": "الوكلاء",
 			"status": "الحالة",
+			"statuses": {
+				"ready": "جاهز",
+				"running": "قيد التشغيل",
+				"stopping": "قيد الإيقاف",
+				"warning": "تحذير",
+				"critical": "حرج",
+				"uploading": "جارٍ الرفع"
+			},
 			"agent": "الوكيل",
 			"lastseen": "آخر ظهور",
 			"robots": "الروبوتات",
-			"robotsassigned": "المعينة",
+			"robotsassigned": "المُعيَّنة",
 			"monitor": "المراقبة",
-			"monitorassigned": "المراقبة المعينة",
+			"monitorassigned": "المراقبة المُعيَّنة",
 			"load": "الحمل",
 			"percentilecpu": "المعالج %",
 			"percentilememory": "الذاكرة %",
@@ -139,66 +172,73 @@
 			"appname": "$t(rfswarm.name) $t(rfswarm.app)",
 			"namedesc": "Robot Framework Swarm",
 			"ver": "الإصدار",
-			"blurb": "كلمة 'Swarm' هي اسم الجمع للروبوتات، مثل 'Flock' للطيور أو 'Herd' للماشية. لذا، كان من المنطقي استخدامها لأداة اختبار الأداء التي تعتمد على Robot Framework، ومن هنا جاء $t(rfswarm.name)",
-			"gethelp": "الحصول على مساعدة",
-			"doc": "وثائق $t(rfswarm.name)",
+			"blurb": "بما أن كلمة Swarm هي الاسم الجمعي للروبوتات، تماماً كما هو الحال مع أسراب الطيور وقطعان الماشية، كان من المنطقي استخدام swarm لأداة اختبار الأداء التي تستخدم Robot Framework، ومن هنا جاء اسم $t(rfswarm.name)",
+			"gethelp": "الحصول على المساعدة",
+			"doc": "توثيق $t(rfswarm.name)",
 			"discord": "Discord",
 			"slack": "Slack",
 			"issues": "المشكلات / الأخطاء المعروفة",
 			"features": "طلبات الميزات",
 			"donate": "تبرع",
-			"github": "GitHub",
+			"github": "Github",
 			"paypal": "PayPal",
 			"sponsors": "الرعاة"
 		}
 	},
 	"dialogues": {
+		"ok": "حفظ",
+		"cancel": "إلغاء",
+		"enabled": "مُمكَّن",
 		"scenariosettings": {
 			"name": "إعدادات السيناريو",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"tabs": {
 				"scenario": {
-					"name": "سيناريو",
+					"name": "السيناريو",
 					"uploadlogs": "رفع السجلات",
 					"logsopt": {
 						"imidiate": "فوري",
-						"error": "عند حدوث خطأ فقط",
-						"deferred": "تأجيل الكل"
+						"error": "عند الخطأ فقط",
+						"deferred": "الكل مؤجل"
 					},
-					"index": "الفهرس",
-					"itern": "التكرار",
-					"sqnce": "التسلسل",
-					"percentile": "النسبة المئوية"
+					"unique": "فريد بناءً على",
+					"index": "فهرس",
+					"itern": "تكرار",
+					"sqnce": "تسلسل",
+					"percentile": "مئين"
 				},
 				"testdefaults": {
-					"name": "الإعدادات الافتراضية للاختبار",
-					"namemode": "نمط تسمية النتائج",
+					"name": "إعدادات الاختبار الافتراضية",
+					"namemode": "وضع تسمية النتائج",
 					"namemodeopt": {
 						"default": "افتراضي",
 						"doc": "التوثيق",
 						"info": "المعلومات",
 						"keyword": "كلمة مفتاحية",
-						"keyarg": "الكلمة المفتاحية والوسائط"
+						"keyarg": "الكلمة المفتاحية والمعاملات"
 					},
 					"exclude": "استبعاد المكتبات",
 					"options": "خيارات سطر أوامر Robot",
 					"inctsttime": "تضمين وقت الاختبار",
 					"repeater": "مكرر الاختبار",
-					"injsleep": "حقن التوقف",
-					"injsleepen": "مُفعَّل",
+					"injsleep": "حقن التأخير",
+					"injsleepen": "$t(dialogues.enabled)",
 					"injsleepmin": "الحد الأدنى",
 					"injsleepmax": "الحد الأقصى",
-					"excsleep": "استبعاد السكون",
+					"excsleep": "استبعاد التأخير",
 					"excsleepdis": "معطل",
-					"excsleepinj": "مُحقن",
+					"excsleepinj": "محقون",
 					"excsleepall": "الكل",
-					"pacing": "تطبيق المباعدة",
-					"pacingtime": "الوقت (ثانية)",
+					"pacing": "تطبيق الوتيرة",
+					"pacingtime": "الوقت",
 					"pacingstart": "من البداية",
 					"pacingend": "من النهاية",
 					"dislogs": "تعطيل السجلات",
 					"dislogslog": "log.html",
 					"dislogsrep": "report.html",
-					"dislogsxml": "output.xml"
+					"dislogsxml": "output.xml",
+					"seconds": "ثوانٍ"
 				},
 				"manager": {
 					"name": "المدير",
@@ -218,44 +258,62 @@
 		},
 		"schedulestart": {
 			"name": "جدولة البدء",
-			"disabled": "معطل",
-			"enabled": "مفعل",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"disabled": "معطّل",
+			"enabled": "مفعّل",
 			"time": "وقت الجدولة",
 			"date": "تاريخ الجدولة"
 		},
 		"testrowsettings": {
 			"name": "إعدادات صف الاختبار {{index}}",
-			"namemode": "وضع التسمية",
-			"namemodeopt": {
-				"default": "افتراضي",
-				"doc": "توثيق",
-				"info": "معلومات",
-				"keyword": "كلمة مفتاحية",
-				"keyarg": "وسيطة مفتاحية"
-			},
-			"exclude": "استبعاد",
-			"options": "خيارات",
-			"inctsttime": "تضمين وقت الاختبار",
-			"repeater": "المكرر",
-			"injsleep": "تأخير الحقن",
-			"injsleepen": "تفعيل تأخير الحقن",
-			"injsleepmin": "الحد الأدنى لتأخير الحقن",
-			"injsleepmax": "الحد الأقصى لتأخير الحقن",
-			"excsleep": "تأخير الاستبعاد",
-			"excsleepdis": "تعطيل تأخير الاستبعاد",
-			"excsleepinj": "حقن تأخير الاستبعاد",
-			"excsleepall": "كافة تأخيرات الاستبعاد",
-			"pacing": "الإيقاع",
-			"pacingtime": "وقت الإيقاع",
-			"pacingstart": "بدء الإيقاع",
-			"pacingend": "نهاية الإيقاع",
-			"dislogs": "تعطيل السجلات",
-			"dislogslog": "السجل",
-			"dislogsrep": "التقرير",
-			"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
-			"filter": "تصفية الوكلاء",
-			"filterreq": "اشترط",
-			"filterexc": "استبعد"
+			"namemon": "إعدادات صف المراقبة {{index}}",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"tabs": {
+				"testsettings": {
+					"name": "إعدادات الاختبار",
+					"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
+					"namemodeopt": {
+						"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
+						"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
+						"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
+					},
+					"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
+					"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
+					"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
+					"repeater": "مكرر",
+					"injsleep": "تأخير الحقن",
+					"injsleepen": "تفعيل تأخير الحقن",
+					"injsleepmin": "الحد الأدنى لتأخير الحقن",
+					"injsleepmax": "الحد الأقصى لتأخير الحقن",
+					"excsleep": "تأخير الاستثناء",
+					"excsleepdis": "تعطيل تأخير الاستثناء",
+					"excsleepinj": "حقن تأخير الاستثناء",
+					"excsleepall": "تأخير الاستثناء للجميع",
+					"pacing": "وتيرة",
+					"pacingtime": "وقت الوتيرة",
+					"pacingstart": "بدء الوتيرة",
+					"pacingend": "إنهاء الوتيرة",
+					"dislogs": "تعطيل السجلات",
+					"dislogslog": "تعطيل السجل",
+					"dislogsrep": "تعطيل تقرير السجلات",
+					"dislogsxml": "تعطيل سجلات XML",
+					"seconds": "ثوانٍ"
+				},
+				"agentfilter": {
+					"name": "عامل تصفية الوكيل",
+					"add": "إضافة عامل تصفية",
+					"remove": "إزالة عامل تصفية",
+					"rule": "الوضع",
+					"option": "قيد",
+					"filter": "عامل تصفية الوكيل",
+					"filterreq": "مطلوب",
+					"filterexc": "استبعاد"
+				}
+			}
 		}
 	}
 }

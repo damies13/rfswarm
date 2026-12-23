@@ -24,8 +24,12 @@
 		"tr": "Türkisch",
 		"uk-UA": "Ukrainisch",
 		"vi": "Vietnamesisch",
-		"zh-CH": "Vereinfachtes Chinesisch",
-		"zh-TW": "Traditionelles Chinesisch"
+		"zh-CH": "Chinesisch (vereinfacht)",
+		"zh-TW": "Chinesisch (traditionell)"
+	},
+	"rfswarm": {
+		"name": "RFSwarm",
+		"app": "Manager"
 	},
 	"menu": {
 		"file": {
@@ -62,56 +66,252 @@
 		},
 		"help": {
 			"help": "Hilfe",
-			"userguide": "RFSwarm-Benutzerhandbuch",
-			"about": "Über RFSwarm"
+			"userguide": "$t(rfswarm.name)-Dokumentation",
+			"about": "Über $t(rfswarm.name)"
+		}
+	},
+	"toolbar": {
+		"starttime": "Startzeit",
+		"elapstime": "Verstrichene Zeit",
+		"finishtime": "Endzeit",
+		"endtime": "Endzeit",
+		"Uploadstatus": {
+			"name": "Upload-Status",
+			"wait": "Auf Test warten",
+			"inprog": "In Bearbeitung",
+			"compl": "Abgeschlossen"
+		},
+		"info": {
+			"monitors": "Monitore",
+			"robots": "Robots",
+			"run": "Ausführend",
+			"assgn": "Zugewiesen",
+			"monassgn": "Monitore zugewiesen",
+			"monrun": "Monitore aktiv",
+			"robotassgn": "Robots zugewiesen",
+			"robotrun": "Robots aktiv"
 		}
 	},
 	"tabs": {
 		"plan": {
-			"plan": "Planen"
+			"name": "Plan",
+			"index": "Index",
+			"robots": "Robots",
+			"delay": "Verzögerung",
+			"rampup": "Hochlaufen",
+			"run": "Laufzeit",
+			"file": "Robot-Datei",
+			"browse": "Robot-Datei suchen",
+			"test": "Testfall / Aufgabe",
+			"add": "Zeile hinzufügen",
+			"settings": "Zeileneinstellungen",
+			"copy": "Zeile duplizieren",
+			"remove": "Zeile entfernen"
 		},
 		"monitor": {
-			"monitor": "Überwachen"
+			"name": "Monitor",
+			"before": "Überwachungszeit vor dem Test",
+			"after": "Überwachungszeit nach dem Test",
+			"index": "$t(tabs.plan.index)",
+			"file": "$t(tabs.plan.file)",
+			"browse": "$t(tabs.plan.browse)",
+			"test": "$t(tabs.plan.test)",
+			"settings": "$t(tabs.plan.settings)",
+			"copy": "$t(tabs.plan.copy)",
+			"add": "$t(tabs.plan.add)",
+			"remove": "$t(tabs.plan.remove)"
 		},
 		"run": {
-			"run": "Ausführen"
+			"name": "Ausführen",
+			"resname": "Ergebnisname",
+			"index": "Index",
+			"iter": "Iteration",
+			"seqce": "Sequenz",
+			"result": "Ergebnis",
+			"count": "Anzahl",
+			"min": "Minimum",
+			"avg": "Durchschnitt",
+			"max": "Maximum",
+			"stddev": "Std Abw",
+			"pass": "Bestanden",
+			"fail": "Fehlgeschlagen",
+			"other": "Sonstige",
+			"percentile": "{{percentile}}%",
+			"timestart": "Startzeit",
+			"timeelapsed": "Verstrichene Zeit",
+			"timeend": "Endzeit",
+			"robots": "Roboter",
+			"monitor": "Monitore"
 		},
 		"agents": {
-			"agents": "Agenten",
+			"name": "Agenten",
 			"status": "Status",
+			"statuses": {
+				"ready": "Bereit",
+				"running": "Ausführend",
+				"stopping": "Wird angehalten",
+				"warning": "Warnung",
+				"critical": "Kritisch",
+				"uploading": "Wird hochgeladen"
+			},
 			"agent": "Agent",
 			"lastseen": "Zuletzt gesehen",
-			"robots": "Robots",
+			"robots": "Roboter",
 			"robotsassigned": "Zugewiesen",
 			"monitor": "Monitor",
 			"monitorassigned": "Monitor zugewiesen",
 			"load": "Last",
 			"percentilecpu": "CPU %",
-			"percentilememory": "SPEICHER %",
-			"percentilenetwork": "NETZ %",
+			"percentilememory": "RAM %",
+			"percentilenetwork": "NET %",
 			"version": "Version",
 			"libraries": "Bibliotheken"
 		},
 		"about": {
-			"about": "Über"
+			"name": "Über",
+			"appname": "$t(rfswarm.name) $t(rfswarm.app)",
+			"namedesc": "Robot Framework Swarm",
+			"ver": "Version",
+			"blurb": "Swarm ist der Sammelbegriff für Roboter, ähnlich wie Schwarm für Vögel oder Herde für Rinder. Daher lag es nahe, Swarm für ein Lasttest-Tool zu verwenden, das das Robot Framework nutzt – daher $t(rfswarm.name)",
+			"gethelp": "Hilfe erhalten",
+			"doc": "$t(rfswarm.name)-Dokumentation",
+			"discord": "Discord",
+			"slack": "Slack",
+			"issues": "Probleme / Bekannte Fehler",
+			"features": "Funktionswünsche",
+			"donate": "Spenden",
+			"github": "GitHub",
+			"paypal": "PayPal",
+			"sponsors": "Sponsoren"
 		}
 	},
 	"dialogues": {
+		"ok": "Speichern",
+		"cancel": "Abbrechen",
+		"enabled": "Aktiviert",
 		"scenariosettings": {
+			"name": "Szenario-Einstellungen",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
 			"tabs": {
 				"scenario": {
-					"name": "Szenario"
+					"name": "Szenario",
+					"uploadlogs": "Protokolle hochladen",
+					"logsopt": {
+						"imidiate": "Sofort",
+						"error": "Nur bei Fehler",
+						"deferred": "Alle zurückgestellt"
+					},
+					"unique": "Eindeutig nach",
+					"index": "Index",
+					"itern": "Iteration",
+					"sqnce": "Sequnce",
+					"percentile": "Percentile"
 				},
 				"testdefaults": {
-					"name": "Test-Standardwerte"
+					"name": "Teststandards",
+					"namemode": "Results Name Mode",
+					"namemodeopt": {
+						"default": "Default",
+						"doc": "Documentation",
+						"info": "Information",
+						"keyword": "Keyword",
+						"keyarg": "Keyword & Arguments"
+					},
+					"exclude": "Exclude libraries",
+					"options": "Robot Command Line Options",
+					"inctsttime": "Include Test Time",
+					"repeater": "Test Repeater",
+					"injsleep": "Inject Sleep",
+					"injsleepen": "$t(dialogues.enabled)",
+					"injsleepmin": "Minimum",
+					"injsleepmax": "Maximum",
+					"excsleep": "Exclude Sleep",
+					"excsleepdis": "Disabled",
+					"excsleepinj": "Injected",
+					"excsleepall": "All",
+					"pacing": "Apply Pacing",
+					"pacingtime": "Zeit",
+					"pacingstart": "From Start",
+					"pacingend": "From End",
+					"dislogs": "Disable Logs",
+					"dislogslog": "log.html",
+					"dislogsrep": "report.html",
+					"dislogsxml": "output.xml",
+					"seconds": "Sekunden"
 				},
 				"manager": {
-					"name": "Manager"
+					"name": "Manager",
+					"bindip": "IP-Adresse binden",
+					"bindport": "Portnummer binden",
+					"resultsloc": "Speicherort für Ergebnisse"
 				},
 				"localbrowser": {
 					"name": "Lokaler Browser",
 					"language": "Sprache",
-					"thememode": "Farbschema"
+					"thememode": "Farbschema",
+					"themeauto": "Automatisch",
+					"themelight": "Hell",
+					"themedark": "Dunkel"
+				}
+			}
+		},
+		"schedulestart": {
+			"name": "Zeitgesteuerter Start",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"disabled": "Deaktiviert",
+			"enabled": "Aktiviert",
+			"time": "Geplante Zeit",
+			"date": "Geplantes Datum"
+		},
+		"testrowsettings": {
+			"name": "Einstellungen für Testzeile {{index}}",
+			"namemon": "Einstellungen für Monitorzeile {{index}}",
+			"ok": "$t(dialogues.ok)",
+			"cancel": "$t(dialogues.cancel)",
+			"tabs": {
+				"testsettings": {
+					"name": "Testeinstellungen",
+					"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
+					"namemodeopt": {
+						"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
+						"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
+						"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
+					},
+					"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
+					"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
+					"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
+					"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
+					"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
+					"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
+					"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
+					"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
+					"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
+					"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
+					"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
+					"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
+					"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
+					"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
+					"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
+					"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
+					"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
+					"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
+					"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
+					"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
+					"seconds": "$t(dialogues.scenariosettings.tabs.testdefaults.seconds)"
+				},
+				"agentfilter": {
+					"name": "Agentenfilter",
+					"add": "Filter hinzufügen",
+					"remove": "Filter entfernen",
+					"rule": "Modus",
+					"option": "Constraint",
+					"filter": "Agentenfilter",
+					"filterreq": "Erforderlich",
+					"filterexc": "Ausschließen"
 				}
 			}
 		}

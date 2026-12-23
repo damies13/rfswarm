@@ -1,7 +1,7 @@
 {
 	"language": {
 		"ar": "अरबी",
-		"bg": "बल्गेरियाई",
+		"bg": "बुल्गेरियाई",
 		"bs": "बोस्नियाई",
 		"cs": "चेक",
 		"de": "जर्मन",
@@ -16,7 +16,7 @@
 		"nl": "डच",
 		"pl": "पोलिश",
 		"pt": "पुर्तगाली",
-		"pt-BR": "ब्राज़ीलियाई पुर्तगाली",
+		"pt-BR": "ब्राजीलियाई पुर्तगाली",
 		"ro": "रोमानियाई",
 		"ru": "रूसी",
 		"sv": "स्वीडिश",
@@ -24,8 +24,8 @@
 		"tr": "तुर्की",
 		"uk-UA": "यूक्रेनी",
 		"vi": "वियतनामी",
-		"zh-CH": "चीनी सरलीकृत",
-		"zh-TW": "चीनी पारंपरिक"
+		"zh-CH": "सरलीकृत चीनी",
+		"zh-TW": "पारंपरिक चीनी"
 	},
 	"rfswarm": {
 		"name": "RFSwarm",
@@ -37,18 +37,18 @@
 			"new": "नया परिदृश्य",
 			"open": "परिदृश्य खोलें",
 			"save": "सहेजें",
-			"saveas": "इस रूप में सहेजें",
+			"saveas": "नाम से सहेजें",
 			"close": "परिदृश्य बंद करें",
 			"settings": "सेटिंग्स",
 			"exit": "बाहर निकलें",
-			"exportcsv": "CSV में निर्यात करें"
+			"exportcsv": "CSV में एक्सपोर्ट करें"
 		},
 		"run": {
-			"run": "रन",
+			"run": "चलाएं",
 			"start": "परिदृश्य शुरू करें",
 			"stop": "परिदृश्य रोकें",
 			"abort": "परिदृश्य निरस्त करें",
-			"schedule": "प्रारंभ शेड्यूल करें"
+			"schedule": "प्रारंभ निर्धारित करें"
 		},
 		"graphs": {
 			"graphs": "ग्राफ़",
@@ -58,7 +58,7 @@
 			"scenario": "परिदृश्य"
 		},
 		"tables": {
-			"tables": "तालिकाएँ",
+			"tables": "तालिकाएं",
 			"new": "नई तालिका",
 			"examples": "उदाहरण",
 			"recent": "हालिया",
@@ -72,23 +72,23 @@
 	},
 	"toolbar": {
 		"starttime": "प्रारंभ समय",
-		"elapstime": "व्यतीत समय",
+		"elapstime": "बीता हुआ समय",
 		"finishtime": "समाप्ति समय",
 		"endtime": "अंत समय",
 		"Uploadstatus": {
 			"name": "अपलोड स्थिति",
-			"wait": "परीक्षण की प्रतीक्षा",
+			"wait": "टेस्ट की प्रतीक्षा",
 			"inprog": "प्रगति पर",
 			"compl": "पूर्ण"
 		},
 		"info": {
-			"monitors": "मॉनिटर",
+			"monitors": "मॉनीटर",
 			"robots": "रोबोट",
 			"run": "चल रहे",
-			"assgn": "निर्दिष्ट",
-			"monassgn": "निर्दिष्ट मॉनिटर",
-			"monrun": "चल रहे मॉनिटर",
-			"robotassgn": "निर्दिष्ट रोबोट",
+			"assgn": "असाइन किए गए",
+			"monassgn": "असाइन किए गए मॉनीटर",
+			"monrun": "चल रहे मॉनीटर",
+			"robotassgn": "असाइन किए गए रोबोट",
 			"robotrun": "चल रहे रोबोट"
 		}
 	},
@@ -96,22 +96,22 @@
 		"plan": {
 			"name": "योजना",
 			"index": "इंडेक्स",
-			"robots": "रोबोट",
+			"robots": "रोबॉट्स",
 			"delay": "विलंब",
-			"rampup": "रैंप अप",
+			"rampup": "रैम्प अप",
 			"run": "रन",
 			"file": "रोबोट फ़ाइल",
 			"browse": "रोबोट फ़ाइल ब्राउज़ करें",
 			"test": "टेस्ट केस / कार्य",
-			"settings": "सेटिंग्स",
-			"copy": "कॉपी करें",
-			"add": "जोड़ें",
-			"remove": "हटाएं"
+			"add": "पंक्ति जोड़ें",
+			"settings": "पंक्ति सेटिंग्स",
+			"copy": "पंक्ति डुप्लिकेट करें",
+			"remove": "पंक्ति हटाएँ"
 		},
 		"monitor": {
 			"name": "मॉनिटर",
-			"before": "टेस्ट से पहले मॉनिटरिंग समय",
-			"after": "टेस्ट के बाद मॉनिटरिंग समय",
+			"before": "टेस्ट से पहले मॉनिटरिंग का समय",
+			"after": "टेस्ट के बाद मॉनिटरिंग का समय",
 			"index": "$t(tabs.plan.index)",
 			"file": "$t(tabs.plan.file)",
 			"browse": "$t(tabs.plan.browse)",
@@ -125,30 +125,30 @@
 			"name": "रन",
 			"resname": "परिणाम का नाम",
 			"index": "इंडेक्स",
-			"iter": "इटरेशन",
+			"iter": "पुनरावृत्ति",
 			"seqce": "अनुक्रम",
 			"result": "परिणाम",
-			"count": "गणना",
+			"count": "संख्या",
 			"min": "न्यूनतम",
 			"avg": "औसत",
 			"max": "अधिकतम",
 			"stddev": "मानक विचलन",
 			"pass": "पास",
-			"fail": "विफल",
+			"fail": "फेल",
 			"other": "अन्य",
 			"percentile": "{{percentile}}%",
-			"timestart": "आरंभ समय",
+			"timestart": "प्रारंभ समय",
 			"timeelapsed": "व्यतीत समय",
-			"timeend": "समाप्त समय",
-			"robots": "रोबोट",
-			"monitor": "मॉनिटर"
+			"timeend": "समाप्ति समय",
+			"robots": "रोबोट्स",
+			"monitor": "मॉनिटर्स"
 		},
 		"agents": {
-			"name": "एजेंट",
+			"name": "एजेंट्स",
 			"status": "स्थिति",
 			"statuses": {
 				"ready": "तैयार",
-				"running": "चल रहा",
+				"running": "चल रहा है",
 				"stopping": "रुक रहा है",
 				"warning": "चेतावनी",
 				"critical": "गंभीर",
@@ -157,9 +157,9 @@
 			"agent": "एजेंट",
 			"lastseen": "अंतिम बार देखा गया",
 			"robots": "रोबोट",
-			"robotsassigned": "आवंटित",
+			"robotsassigned": "असाइन किए गए",
 			"monitor": "मॉनिटर",
-			"monitorassigned": "आवंटित मॉनिटर",
+			"monitorassigned": "मॉनिटर असाइन किए गए",
 			"load": "लोड",
 			"percentilecpu": "CPU %",
 			"percentilememory": "MEM %",
@@ -168,20 +168,20 @@
 			"libraries": "लाइब्रेरी"
 		},
 		"about": {
-			"name": "परिचय",
+			"name": "के बारे में",
 			"appname": "$t(rfswarm.name) $t(rfswarm.app)",
 			"namedesc": "Robot Framework Swarm",
 			"ver": "संस्करण",
-			"blurb": "\"Swarm\" रोबोट के लिए एक समूहवाचक संज्ञा है, ठीक वैसे ही जैसे पक्षियों के लिए \"Flock\" और मवेशियों के लिए \"Herd\" है। इसलिए Robot Framework का उपयोग करने वाले परफॉरमेंस टेस्टिंग टूल के लिए \"swarm\" का उपयोग करना तर्कसंगत था, इसीलिए $t(rfswarm.name)",
-			"gethelp": "सहायता प्राप्त करें",
+			"blurb": "Swarm रोबोट्स के लिए एक सामूहिक संज्ञा है, जैसे पक्षियों के लिए 'Flock' और मवेशियों के लिए 'Herd'। Robot Framework का उपयोग करने वाले प्रदर्शन परीक्षण उपकरण के लिए 'swarm' नाम सार्थक लगा, इसीलिए $t(rfswarm.name)",
+			"gethelp": "सहायता प्राप्त करना",
 			"doc": "$t(rfswarm.name) दस्तावेज़ीकरण",
-			"discord": "डिस्कॉर्ड",
-			"slack": "स्लैक",
-			"issues": "समस्याएँ / ज्ञात बग",
-			"features": "फीचर अनुरोध",
-			"donate": "दान करें",
-			"github": "गिटहब",
-			"paypal": "पेपाल",
+			"discord": "Discord",
+			"slack": "Slack",
+			"issues": "समस्याएं / ज्ञात बग्स",
+			"features": "सुविधा अनुरोध",
+			"donate": "डोनेट करें",
+			"github": "Github",
+			"paypal": "PayPal",
 			"sponsors": "प्रायोजक"
 		}
 	},
@@ -199,14 +199,14 @@
 					"uploadlogs": "लॉग अपलोड करें",
 					"logsopt": {
 						"imidiate": "तत्काल",
-						"error": "केवल त्रुटि पर",
+						"error": "केवल त्रुटि होने पर",
 						"deferred": "सभी स्थगित"
 					},
-					"unique": "के आधार पर विशिष्ट",
-					"index": "इंडेक्स",
-					"itern": "इटरेशन",
-					"sqnce": "अनुक्रम",
-					"percentile": "पर्सेंटाइल"
+					"unique": "अद्वितीयता का आधार",
+					"index": "सूचकांक",
+					"itern": "पुनरावृत्ति",
+					"sqnce": "क्रम",
+					"percentile": "परसेंटाइल"
 				},
 				"testdefaults": {
 					"name": "परीक्षण डिफ़ॉल्ट",
@@ -218,7 +218,7 @@
 						"keyword": "कीवर्ड",
 						"keyarg": "कीवर्ड और तर्क"
 					},
-					"exclude": "लाइब्रेरीज़ बाहर करें",
+					"exclude": "लाइब्रेरी बाहर करें",
 					"options": "रोबोट कमांड लाइन विकल्प",
 					"inctsttime": "टेस्ट समय शामिल करें",
 					"repeater": "टेस्ट रिपीटर",
@@ -228,13 +228,13 @@
 					"injsleepmax": "अधिकतम",
 					"excsleep": "स्लीप बाहर करें",
 					"excsleepdis": "अक्षम",
-					"excsleepinj": "इंजेक्टेड",
+					"excsleepinj": "इंजेक्ट किया गया",
 					"excsleepall": "सभी",
 					"pacing": "पेसिंग लागू करें",
 					"pacingtime": "समय",
 					"pacingstart": "शुरुआत से",
 					"pacingend": "अंत से",
-					"dislogs": "लॉग्स अक्षम करें",
+					"dislogs": "लॉग अक्षम करें",
 					"dislogslog": "log.html",
 					"dislogsrep": "report.html",
 					"dislogsxml": "output.xml",
@@ -257,49 +257,63 @@
 			}
 		},
 		"schedulestart": {
-			"name": "शेड्यूल प्रारंभ",
+			"name": "शेड्यूल स्टार्ट",
 			"ok": "$t(dialogues.ok)",
 			"cancel": "$t(dialogues.cancel)",
 			"disabled": "अक्षम",
 			"enabled": "सक्षम",
-			"time": "निर्धारित समय",
-			"date": "निर्धारित तिथि"
+			"time": "शेड्यूल किया गया समय",
+			"date": "शेड्यूल की गई तारीख"
 		},
 		"testrowsettings": {
 			"name": "टेस्ट रो {{index}} के लिए सेटिंग्स",
+			"namemon": "मॉनिटर पंक्ति {{index}} के लिए सेटिंग्स",
 			"ok": "$t(dialogues.ok)",
 			"cancel": "$t(dialogues.cancel)",
-			"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
-			"namemodeopt": {
-				"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
-				"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
-				"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
-				"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
-				"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
-			},
-			"exclude": "लाइब्रेरी बाहर करें",
-			"options": "रोबोट विकल्प",
-			"inctsttime": "टेस्ट समय शामिल करें",
-			"repeater": "टेस्ट रिपीटर",
-			"injsleep": "स्लीप इंजेक्ट करें",
-			"injsleepen": "सक्षम",
-			"injsleepmin": "न्यूनतम",
-			"injsleepmax": "अधिकतम",
-			"excsleep": "स्लीप बाहर करें",
-			"excsleepdis": "अक्षम",
-			"excsleepinj": "इंजेक्ट किया गया",
-			"excsleepall": "सभी",
-			"pacing": "पेसिंग लागू करें",
-			"pacingtime": "समय",
-			"pacingstart": "शुरुआत से",
-			"pacingend": "अंत से",
-			"dislogs": "रोबोट लॉग अक्षम करें",
-			"dislogslog": "log.html",
-			"dislogsrep": "report.html",
-			"dislogsxml": "output.xml",
-			"filter": "एजेंट फ़िल्टर",
-			"filterreq": "आवश्यक",
-			"filterexc": "बाहर करें"
+			"tabs": {
+				"testsettings": {
+					"name": "टेस्ट सेटिंग्स",
+					"namemode": "$t(dialogues.scenariosettings.tabs.testdefaults.namemode)",
+					"namemodeopt": {
+						"default": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"doc": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.default)",
+						"info": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.doc)",
+						"keyword": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyword)",
+						"keyarg": "$t(dialogues.scenariosettings.tabs.testdefaults.namemodeopt.keyarg)"
+					},
+					"exclude": "$t(dialogues.scenariosettings.tabs.testdefaults.exclude)",
+					"options": "$t(dialogues.scenariosettings.tabs.testdefaults.options)",
+					"inctsttime": "$t(dialogues.scenariosettings.tabs.testdefaults.inctsttime)",
+					"repeater": "$t(dialogues.scenariosettings.tabs.testdefaults.repeater)",
+					"injsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleep)",
+					"injsleepen": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepen)",
+					"injsleepmin": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmin)",
+					"injsleepmax": "$t(dialogues.scenariosettings.tabs.testdefaults.injsleepmax)",
+					"excsleep": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleep)",
+					"excsleepdis": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepdis)",
+					"excsleepinj": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepinj)",
+					"excsleepall": "$t(dialogues.scenariosettings.tabs.testdefaults.excsleepall)",
+					"pacing": "$t(dialogues.scenariosettings.tabs.testdefaults.pacing)",
+					"pacingtime": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingtime)",
+					"pacingstart": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingstart)",
+					"pacingend": "$t(dialogues.scenariosettings.tabs.testdefaults.pacingend)",
+					"dislogs": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogs)",
+					"dislogslog": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogslog)",
+					"dislogsrep": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsrep)",
+					"dislogsxml": "$t(dialogues.scenariosettings.tabs.testdefaults.dislogsxml)",
+					"seconds": "$t(dialogues.scenariosettings.tabs.testdefaults.seconds)"
+				},
+				"agentfilter": {
+					"name": "एजेंट फ़िल्टर",
+					"add": "फ़िल्टर जोड़ें",
+					"remove": "फ़िल्टर हटाएं",
+					"rule": "मोड",
+					"option": "मापदंड",
+					"filter": "एजेंट फ़िल्टर",
+					"filterreq": "अनिवार्य",
+					"filterexc": "बाहर करें"
+				}
+			}
 		}
 	}
 }
