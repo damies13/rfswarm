@@ -210,3 +210,44 @@ For Browser Library based scripts you will want to use the headless = True optio
 
 
 When using Browser Library, you may want to look into using [Moli](https://github.com/lexmount/moli/blob/main/README.md) as the browser, as this headless browser claims to use less memory and consume less disk IO than headless chrome, meanining you should be able to run more robots per agnet machine. More details in this [robot framework fourum thread](https://forum.robotframework.org/t/running-browser-library-s-11-table-tests-with-chromium-and-moli/9920?u=damies13).
+
+
+Here's an example of using Moli with Browser Library:
+```
+*** Settings ***
+Library           Browser    timeout=10s    run_on_failure=NONE
+Library           Process
+Library           OperatingSystem
+Library           String
+Suite Setup       Start Local Moli
+Suite Teardown    Stop Local Moli
+
+*** Keywords ***
+Start Local Moli
+    ${log}=    Set Variable    ${OUTPUT DIR}/moli-${RFS_ROBOT}.log
+    Start Process    moli    serve    --host    127.0.0.1    --port    0    --realtime    --resource
+    ...    alias=moli    stdout=${log}    stderr=STDOUT
+    ${url}=    Wait Until Keyword Succeeds    10s    100ms    Read Moli URL    ${log}
+    Connect To Browser    ${url}    use_cdp=True
+    New Context
+    New Page    data:text/html,<h1>Robot ${RFS_ROBOT}</h1>
+
+Read Moli URL
+    [Arguments]    ${log}
+    ${text}=    Get File    ${log}
+    ${ports}=    Get Regexp Matches    ${text}    127[.]0[.]0[.]1:([0-9]+)    1
+    Should Not Be Empty    ${ports}
+    RETURN    http://127.0.0.1:${ports}[0]
+
+Stop Local Moli
+    TRY
+        Close Browser    ALL
+    FINALLY
+        Terminate Process    moli
+    END
+
+*** Test Cases ***
+Check My Session
+    Get Text    h1    ==    Robot ${RFS_ROBOT}
+    Sleep    5s
+```
