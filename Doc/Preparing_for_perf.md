@@ -207,3 +207,6 @@ You may also want to consider converting your scripts to run using [Browser Libr
 
 ### [Browser Library](https://robotframework-browser.org/)
 For Browser Library based scripts you will want to use the headless = True option when calling [Open Browser](https://marketsquare.github.io/robotframework-browser/Browser.html#Open%20Browser).
+
+
+When using Browser Library, you may want to look into using [Moli](https://github.com/lexmount/moli/blob/main/README.md) as the browser, as this headless browser claims to use less memory and consume less disk IO than headless chrome, meanining you should be able to run more robots per agnet machine. More details in this [robot framework fourum thread](https://forum.robotframework.org/t/running-browser-library-s-11-table-tests-with-chromium-and-moli/9920?u=damies13).
